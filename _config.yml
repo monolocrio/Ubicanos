@@ -3,6 +3,7 @@
 # Los archivos y carpetas que empiezan por punto (.claude/, .github/) ya se excluyen por defecto.
 exclude:
   - docs/
+  - tests/
   - CLAUDE.md
   - AGENTS.md
   - README.md

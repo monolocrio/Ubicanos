@@ -1,0 +1,11 @@
+# Configuración local de Claude Code (no se versiona)
+.claude/settings.local.json
+
+# Secretos (hoy no hay; se ignoran por si aparecen)
+.env
+.env.*
+!.env.example
+
+# Sistema y editor
+Thumbs.db
+.DS_Store
