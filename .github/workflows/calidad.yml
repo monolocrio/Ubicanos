@@ -1,0 +1,47 @@
+name: Calidad
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  html:
+    name: Validar HTML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: npx --yes html-validate@11.28.0 index.html Menu.html
+
+  enlaces:
+    name: Enlaces rotos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          fail: true
+          # Instagram y Facebook rechazan a los robots (403/429/999) aunque el enlace sea válido:
+          # se aceptan esos códigos en lugar de excluirlos, para seguir detectando un 404.
+          args: >-
+            --no-progress
+            --max-retries 3
+            --accept '200..=299,403,429,999'
+            index.html Menu.html
+
+  hooks:
+    name: Tests de hooks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: php tests/Hooks/guardia-comandos-test.php

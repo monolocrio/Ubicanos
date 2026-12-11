@@ -35,7 +35,7 @@ docs/
   arquitectura/entorno-pruebas.md   # si hay servidor de pruebas
   adr/plantilla.md             # estado y fecha, contexto, decisión, consecuencias, pendientes (sin número)
   specs/<tema>.md              # qué y por qué, con criterios de aceptación numerados (cambios grandes)
-  plantilla/                   # esta plantilla partida (README + un archivo por parte); archivo de control
+  plantillas/                  # esta plantilla partida (README + un archivo por parte); archivo de control
   planes/hoja-de-ruta.md       # planes aprobados y pendientes
   contexto/README.md           # qué viaja con git y qué no; tabla de hooks
   contexto/memoria/MEMORY.md   # contexto del negocio no deducible del código, versionado
