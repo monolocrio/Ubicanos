@@ -1,0 +1,8 @@
+# Configuración de GitHub Pages (Jekyll).
+# Evita que se publiquen archivos de trabajo que no son parte del sitio.
+# Los archivos y carpetas que empiezan por punto (.claude/, .github/) ya se excluyen por defecto.
+exclude:
+  - docs/
+  - CLAUDE.md
+  - AGENTS.md
+  - README.md
