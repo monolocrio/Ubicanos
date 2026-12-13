@@ -11,7 +11,8 @@
 
 ## Stack
 
-HTML5, CSS y JavaScript sin build ni dependencias. GitHub Pages (Jekyll por defecto; `_config.yml`
+HTML5, CSS y JavaScript sin dependencias. Único paso de generación: la lista del menú
+(`herramientas/generar-menu.php`, PHP sin librerías); el resultado se commitea. GitHub Pages (Jekyll por defecto; `_config.yml`
 decide qué se publica). Hooks en PHP 8.3 (Laragon).
 
 ## Comandos
@@ -20,6 +21,7 @@ decide qué se publica). Hooks en PHP 8.3 (Laragon).
 php -S localhost:8000                                   # servidor local, desde la raíz
 npx --yes html-validate@11.28.0 index.html Menu.html    # validar HTML
 php tests/Hooks/guardia-comandos-test.php               # tests del hook
+php herramientas/generar-menu.php                       # regenerar Menu.html tras cambiar datos/menu.json
 ```
 
 Enlaces rotos: solo en el CI (`lycheeverse/lychee-action`).
@@ -30,8 +32,9 @@ Enlaces rotos: solo en el CI (`lycheeverse/lychee-action`).
   el dueño lo pide; nunca se inventan ni se "corrigen" por cuenta propia.
 - **El horario vive en cuatro sitios** de `index.html` y cambian juntos: texto visible, `meta
   description`, `og:description` y `openingHoursSpecification` del JSON-LD.
-- **Los productos** viven solo en el array `PRODUCTS` de `Menu.html`; las categorías, en
-  `CATEGORY_META` y `CATEGORY_ORDER`.
+- **Los productos y categorías** viven solo en `datos/menu.json`. La lista de `Menu.html` (y su
+  JSON-LD) se genera con `herramientas/generar-menu.php`: no se edita a mano entre los marcadores
+  `<!-- menu:...:inicio/fin -->`. El CI falla si `Menu.html` no está regenerado.
 - **URLs absolutas** con la base `https://monolocrio.github.io/Ubicanos/` en `canonical`, `og:*`,
   JSON-LD y `sitemap.xml`. Una página nueva entra en `sitemap.xml`; `lastmod` se actualiza al cambiar
   el contenido.

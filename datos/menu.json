@@ -1,0 +1,92 @@
+{
+  "categorias": [
+    {
+      "id": "cocteles", "nombre": "Cócteles",
+      "productos": [
+        {"nombre":"Cuba Libre con Botran 12 años","precio":40},
+        {"nombre":"Jägerbomb","precio":40},
+        {"nombre":"Mono Loçrio","precio":35,"casa":true},
+        {"nombre":"Tóxica","precio":35,"casa":true},
+        {"nombre":"Sky Blue Mary","precio":35,"casa":true},
+        {"nombre":"Cute Mango","precio":35,"casa":true},
+        {"nombre":"Banana Gin Pink","precio":35,"casa":true},
+        {"nombre":"Polvo de Bruja","precio":35,"casa":true},
+        {"nombre":"Mojito Sex","precio":35,"casa":true},
+        {"nombre":"Orgasmo","precio":40,"casa":true},
+        {"nombre":"Overol","precio":45,"casa":true},
+        {"nombre":"Octavos Preparados","precio":35},
+        {"nombre":"Ron Botran 12 Años a las Rocas","precio":40},
+        {"nombre":"Cuba Libre con Flor de Caña 7 Años","precio":35},
+        {"nombre":"Quetzalteca Preparada","precio":35},
+        {"nombre":"Purple Gin","precio":30,"casa":true},
+        {"nombre":"XL Preparado","precio":30},
+        {"nombre":"Flor de Caña 7 Años a las Rocas","precio":30},
+        {"nombre":"Bloody Mary","precio":30},
+        {"nombre":"Vodka Naranja o Arándano","precio":25},
+        {"nombre":"Cuba Libre con Bacardí","precio":25}
+      ]
+    },
+    {
+      "id": "cervezas", "nombre": "Cervezas",
+      "productos": [
+        {"nombre":"Monte Carlo","precio":35},
+        {"nombre":"Cabro","precio":25},
+        {"nombre":"Gallo","precio":25}
+      ]
+    },
+    {
+      "id": "micheladas", "nombre": "Micheladas",
+      "productos": [
+        {"nombre":"Michelada Monte Carlo","precio":50},
+        {"nombre":"Michelada Gallo o Cabro","precio":40}
+      ]
+    },
+    {
+      "id": "combos", "nombre": "Combos",
+      "productos": [
+        {"nombre":"Cubetazo de 6 Cervezas Gallo o Cabro","precio":130},
+        {"nombre":"XL Botella + 3 Gaseosas","precio":160},
+        {"nombre":"Cubetazo de 6 Cervezas Monte Carlo","precio":175}
+      ]
+    },
+    {
+      "id": "ofertas", "nombre": "Ofertas",
+      "productos": [
+        {"nombre":"2 Cubas Libres con Bacardí","precio":40},
+        {"nombre":"Promo 2 Mojito Sex","precio":60}
+      ]
+    },
+    {
+      "id": "directos", "nombre": "Directos",
+      "productos": [
+        {"nombre":"Smirnoff","precio":20}
+      ]
+    },
+    {
+      "id": "tequila", "nombre": "Tequila",
+      "productos": [
+        {"nombre":"Shot de Tequila Rancho Escondido 2oz","precio":15},
+        {"nombre":"Shot de Tequila José Cuervo 2oz","precio":25}
+      ]
+    },
+    {
+      "id": "sin-alcohol", "nombre": "Sin Alcohol",
+      "productos": [
+        {"nombre":"Mineral","precio":10},
+        {"nombre":"Coca Cola","precio":10},
+        {"nombre":"7 UP","precio":10},
+        {"nombre":"Agua Tónica","precio":15},
+        {"nombre":"Cimarrona","precio":25},
+        {"nombre":"Levanta Muertos","precio":35}
+      ]
+    },
+    {
+      "id": "comida", "nombre": "Comida",
+      "productos": [
+        {"nombre":"Mollejitas","precio":55},
+        {"nombre":"Papas","precio":60},
+        {"nombre":"Papas con Alitas","precio":90}
+      ]
+    }
+  ]
+}

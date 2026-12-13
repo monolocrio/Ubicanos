@@ -18,6 +18,8 @@ jobs:
         with:
           persist-credentials: false
       - run: npx --yes html-validate@11.28.0 index.html Menu.html
+      # Los precios viven en datos/menu.json: Menu.html tiene que estar regenerado.
+      - run: php herramientas/generar-menu.php --comprobar
 
   enlaces:
     name: Enlaces rotos

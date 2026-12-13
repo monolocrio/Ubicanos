@@ -134,8 +134,9 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 - Hecho: fases 2 y 3 juntas (rama `fase-2-3-inicio`): `css/estilos.css`, fuentes propias en `fonts/`, nuevo
   inicio sin estilos en línea y CSP con `style-src 'self'; font-src 'self'`. Se unen porque una hoja de estilos
   sin página que la use no se puede revisar.
-- Siguiente paso: fase 4, menú en HTML estático con `css/estilos.css`. D7 ya está decidida; faltan las
-  descripciones de los tragos de la casa (el menú puede salir sin ellas y añadirlas después).
+- En curso: fase 4 (rama `fase-4-menu`, sale de `fase-2-3-inicio`): menú sin JavaScript generado desde
+  `datos/menu.json`, chips con anclas, marca "De la casa", JSON-LD `Menu` y CSP como la del inicio.
+  Las descripciones de los tragos de la casa se añaden en `datos/menu.json` cuando lleguen.
 
 ## Decisiones
 
@@ -170,6 +171,8 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 | 2026-12-13 | **D5:** fotos pendientes; el dueño aún tiene que tomarlas | Respuesta del dueño | Dueño |
 | 2026-12-13 | `priceRange` = "Q10 - Q175" (del producto más barato, Mineral, Coca Cola y 7 UP, al combo más caro, Cubetazo Monte Carlo), tomado de `PRODUCTS` de `Menu.html` | El dueño confirma que el menú está actualizado | Dueño (dato) / Claude (rango completo) |
 | 2026-12-13 | Botón "Déjanos una reseña en Google" en "Cómo llegar", con `https://g.page/r/CZ60KGyq7GYmEBM/review`. El ID decodificado coincide con el CID de la ficha (2767159237768950942) | El dueño dio el enlace | Dueño |
+| 2026-12-13 | Fase 4: productos y precios en una lista única, `datos/menu.json`; `herramientas/generar-menu.php` escribe la lista y el JSON-LD de `Menu.html` entre marcadores y el CI falla si no está regenerado. Sustituye a "productos escritos a mano en el HTML" (sección 4) porque con inglés (D4) habría dos listas de precios. No cambia la escala E1 del ADR: PHP sin dependencias y la salida se commitea | Dueño eligió "lista única" frente a "dos páginas a mano" | Dueño |
+| 2026-12-13 | Menú: chips fijos bajo la cabecera con desplazamiento lateral en móvil; orden de categorías y productos sin cambios; título "Nuestro menú" (antes "Nuestro Menú") y enlace "Horario y ubicación" en lugar de repetir el horario | Hallazgos de la revisión del 2026-12-13 | Claude |
 | 2026-12-13 | Kit de marca para redes fuera del repositorio, en `C:\Users\ADMIN\Documents\MonoLocrio-marca` (los PNG no son del sitio y engordarían el historial). Solo usa datos ya confirmados en el sitio | Pedido del dueño; carpeta según recomendación | Dueño |
 
 ## Hallazgos de la revisión del 2026-12-13
