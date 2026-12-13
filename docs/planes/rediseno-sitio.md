@@ -92,7 +92,7 @@ Antes de tocar el sitio se aprueba una **maqueta** (fase 1) para ver el concepto
 
 | Fase | Contenido | Depende de |
 |------|-----------|------------|
-| 0 | Limpieza: borrar `20250122_203040.jpg` del repo (guardar el original fuera), `robots.txt`, favicon provisional, comentario viejo del menú, nombre unificado (D1) | D1 |
+| 0 | Limpieza: `20250122_203040.jpg` fuera de la publicación, favicon desde el logo, comentario viejo del menú, nombre unificado (D1). Sin `robots.txt`: ver Decisiones | D1 |
 | 1 | **Maqueta del concepto** (una página aparte, no publicada) con colores, tipografías, portada y una sección del menú, para aprobar | D2 |
 | 2 | Sistema visual: `css/estilos.css` con variables (colores, espacios, tipos), fuentes propias, CSP actualizada | Fase 1 aprobada |
 | 3 | Nuevo inicio | Fase 2 |
@@ -128,9 +128,8 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 
 ## Estado
 
-- Hecho: evaluación y plan; D1 y D2 decididas; parte de la fase 0 (nombre unificado, acentos,
-  comentario viejo del menú, foto original fuera de la publicación, `og:image` completo en el menú).
-- Siguiente paso: terminar la fase 0 (`robots.txt`, favicon) y la maqueta de la fase 1.
+- Hecho: evaluación y plan; D1, D2 y D6 decididas; fase 0 completa (PR #5 y rama `fase-0-favicon`).
+- Siguiente paso: maqueta de la fase 1 en `docs/maqueta/` (rama `fase-1-maqueta`).
 
 ## Decisiones
 
@@ -141,6 +140,10 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 | 2026-12-13 | D2: eslogan "Tu rincón de rock en Panajachel"; se aplica en la maqueta (fase 1) y el nuevo inicio, no antes. `title` y `description` siguen con "bar de rock en Panajachel" por SEO | Respuesta del dueño | Dueño |
 | 2026-12-13 | `20250122_203040.jpg` se queda en el repo hasta que haya foto nueva, pero se excluye de la publicación en `_config.yml` | El dueño cambiará la foto más adelante | Dueño |
 | 2026-12-13 | Acentos del menú corregidos: Tóxica, Jägerbomb, José Cuervo, Bacardí | Aprobado por el dueño | Dueño |
+| 2026-12-13 | Sin `robots.txt` | Los buscadores solo lo leen en la raíz del dominio (`monolocrio.github.io/robots.txt`), no en `/Ubicanos/` | Claude |
+| 2026-12-13 | D6: hay logo oficial (plátano pixel art con bocadillo musical, "MONO LOÇRIO" a brocha, "SNACK BAR", amarillo neón sobre negro). Solo existe en JPG de 1536×556 reescalado | El dueño lo envió | Dueño |
+| 2026-12-13 | El concepto "Luz negra" se ajusta al logo: el amarillo neón pasa a color principal; magenta, verde UV y cian quedan como acentos secundarios. Permanent Marker es candidata para títulos (se parece al rótulo) | Coherencia con la marca existente | Claude, pendiente de aprobar en la maqueta |
+| 2026-12-13 | Favicon (32 px) e ícono de Apple (180 px) recortados del logo, sin el bocadillo; enlazados con `<link>` porque `/favicon.ico` de la raíz no es de este sitio | Sin original vectorial, la cuadrícula del pixel art no se pudo reconstruir limpia | Claude |
 
 ## Hallazgos de la revisión del 2026-12-13
 
@@ -153,6 +156,6 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 
 ## Pendientes
 
-- Decisiones D3–D7.
-- Fase 0 restante: `robots.txt` y favicon provisional.
+- Decisiones D3, D4, D5 y D7.
+- Archivo original del logo (vectorial o PNG grande con fondo transparente), si existe.
 - Fotos nuevas (D5).
