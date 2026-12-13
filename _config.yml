@@ -4,6 +4,8 @@
 exclude:
   - docs/
   - tests/
+  - datos/
+  - herramientas/
   - CLAUDE.md
   - AGENTS.md
   - README.md

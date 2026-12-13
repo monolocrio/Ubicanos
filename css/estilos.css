@@ -184,6 +184,68 @@ h2 {
     border-radius: 16px;
 }
 
+/* ---------- Menú (Menu.html; la lista la genera herramientas/generar-menu.php) ---------- */
+.cabecera nav a[aria-current="page"] { color: var(--amarillo); }
+/* Ancho común para que quepan los 9 chips en escritorio; la lista va más estrecha para leer nombre y precio juntos. */
+.menu { max-width: var(--ancho); margin: 0 auto; padding: 32px 16px 48px; }
+.menu-cabeza { text-align: center; margin-bottom: 20px; }
+.menu-cabeza h1 {
+    font-family: var(--titulo);
+    font-weight: 400;
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height: 1.1;
+    color: var(--amarillo);
+    text-shadow: var(--brillo);
+    margin: 0 0 8px;
+}
+.menu-cabeza a { color: var(--cian); font-weight: 700; }
+/* Chips fijos bajo la cabecera; en móvil se desplazan de lado en vez de ocupar varias filas. */
+.categorias {
+    position: sticky; top: var(--alto-cabecera); z-index: 5;
+    display: flex; gap: 8px; overflow-x: auto;
+    margin: 0 -16px; padding: 10px 16px;
+    background: var(--fondo);
+    border-bottom: 1px solid var(--borde);
+    scrollbar-width: thin;
+}
+.categorias a {
+    flex: none;
+    padding: 8px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+.categorias a:hover { border-color: var(--amarillo); color: var(--amarillo); }
+/* Alto de los chips: así el título de la categoría no queda debajo al saltar a ella. */
+.categoria { max-width: 760px; margin: 0 auto; padding-top: 28px; scroll-margin-top: 60px; }
+@media (min-width: 960px) { .categorias { justify-content: center; } }
+.categoria h2 { text-align: left; margin-bottom: 8px; }
+.productos { list-style: none; margin: 0; padding: 0; }
+.producto {
+    display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: baseline;
+    padding: 12px 4px;
+    border-bottom: 1px dashed var(--borde);
+}
+.producto .nombre { font-weight: 700; font-size: 1.05rem; }
+.producto .precio { font-weight: 900; font-size: 1.05rem; color: var(--verde-uv); white-space: nowrap; }
+.marca {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--amarillo);
+    color: var(--fondo);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    vertical-align: 2px;
+}
+.descripcion { grid-column: 1 / -1; margin: 4px 0 0; color: var(--tenue); font-size: 0.95rem; }
 
 /* ---------- Pie ---------- */
 .pie {

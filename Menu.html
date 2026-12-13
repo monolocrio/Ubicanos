@@ -1,458 +1,670 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Menú · Mono Loçrio (Mono Locrio) · Panajachel</title>
-<meta name="description" content="Menú de Mono Loçrio (Mono Locrio), bar de rock en Calle Santander, Panajachel. Tragos de la casa y comida, precios en quetzales.">
-<link rel="canonical" href="https://monolocrio.github.io/Ubicanos/Menu.html">
-<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_GT">
-<meta property="og:site_name" content="Mono Loçrio">
-<meta property="og:title" content="Menú · Mono Loçrio">
-<meta property="og:description" content="Tragos de la casa y comida en Mono Loçrio, Panajachel.">
-<meta property="og:url" content="https://monolocrio.github.io/Ubicanos/Menu.html">
-<meta property="og:image" content="https://monolocrio.github.io/Ubicanos/img/og-mono-locrio.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Interior de Mono Loçrio con murales de rock y luces de colores">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg-deep:#10151f;
-    --bg-panel:#1b2333;
-    --bg-panel-2:#212b3f;
-    --bg-card:#2a3448;
-    --bg-card-edge:#333f57;
-    --gold:#facd15;
-    --gold-soft:#fde68a;
-    --gold-dark:#b8930b;
-    --text-light:#eef1f6;
-    --text-muted:#93a0b8;
-    --line:#3a4560;
-    --radius:16px;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:
-      radial-gradient(circle at 15% 0%, rgba(250,205,21,0.07), transparent 40%),
-      radial-gradient(circle at 90% 10%, rgba(250,205,21,0.05), transparent 35%),
-      var(--bg-deep);
-    color:var(--text-light);
-    font-family:'Nunito', sans-serif;
-    min-height:100vh;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit;}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  /* ---------- HEADER ---------- */
-  header.top{
-    position:sticky; top:0; z-index:30;
-    background:rgba(16,21,31,0.92);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .top-inner{
-    max-width:1180px; margin:0 auto;
-    padding:14px 20px;
-    display:flex; align-items:center; justify-content:space-between; gap:16px;
-  }
-  .brand{display:flex; align-items:center; gap:12px;}
-  .brand svg{width:42px;height:42px;flex-shrink:0;}
-  .brand-text{display:flex; flex-direction:column; line-height:1;}
-  .brand-text .name{
-    font-family:'Permanent Marker', cursive;
-    font-size:1.35rem;
-    color:var(--gold);
-    letter-spacing:0.5px;
-  }
-  .brand-text .tag{
-    font-size:0.68rem;
-    color:var(--text-muted);
-    letter-spacing:2px;
-    text-transform:uppercase;
-    margin-top:2px;
-  }
-  /* ---------- HERO ---------- */
-  .hero{
-    max-width:1180px; margin:0 auto;
-    padding:38px 20px 18px;
-    text-align:center;
-  }
-  .hero h1{
-    font-family:'Permanent Marker', cursive;
-    font-size:clamp(1.9rem, 4vw, 2.8rem);
-    color:var(--gold);
-    margin:0 0 6px;
-    text-shadow:0 2px 0 rgba(0,0,0,0.35);
-  }
-  .hero p{
-    color:var(--text-muted);
-    margin:0;
-    font-size:0.98rem;
-  }
+  <title>Menú · Mono Loçrio (Mono Locrio) · Panajachel</title>
+  <meta name="description" content="Menú de Mono Loçrio (Mono Locrio), bar de rock en Calle Santander, Panajachel. Tragos de la casa y comida, precios en quetzales.">
+  <link rel="canonical" href="https://monolocrio.github.io/Ubicanos/Menu.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
-  /* ---------- FILTERS ---------- */
-  .filters-wrap{
-    position:sticky; top:70px; z-index:20;
-    background:linear-gradient(var(--bg-deep) 60%, transparent);
-    padding:14px 0 6px;
-  }
-  .filters{
-    max-width:1180px; margin:0 auto;
-    padding:0 20px;
-    display:flex; gap:8px;
-    overflow-x:auto;
-    scrollbar-width:none;
-  }
-  .filters::-webkit-scrollbar{display:none;}
-  .filter-btn{
-    flex:0 0 auto;
-    background:var(--bg-panel);
-    border:1px solid var(--line);
-    color:var(--text-light);
-    padding:8px 16px;
-    border-radius:999px;
-    font-weight:700;
-    font-size:0.82rem;
-    cursor:pointer;
-    display:flex; align-items:center; gap:6px;
-    transition:all .15s ease;
-    white-space:nowrap;
-  }
-  .filter-btn:hover{border-color:var(--gold-dark);}
-  .filter-btn.active{
-    background:var(--gold);
-    color:var(--bg-deep);
-    border-color:var(--gold);
-  }
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_GT">
+  <meta property="og:site_name" content="Mono Loçrio">
+  <meta property="og:title" content="Menú · Mono Loçrio">
+  <meta property="og:description" content="Tragos de la casa y comida en Mono Loçrio, Panajachel.">
+  <meta property="og:url" content="https://monolocrio.github.io/Ubicanos/Menu.html">
+  <meta property="og:image" content="https://monolocrio.github.io/Ubicanos/img/og-mono-locrio.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Interior de Mono Loçrio con murales de rock y luces de colores">
+  <meta name="twitter:card" content="summary_large_image">
 
-  /* ---------- SECTIONS ---------- */
-  main{max-width:1180px; margin:0 auto; padding:10px 20px 60px;}
-  .section{margin-top:30px;}
-  .section-head{
-    display:flex; align-items:center; gap:12px;
-    margin-bottom:18px;
+  <!-- Generado desde datos/menu.json con herramientas/generar-menu.php: no editar a mano. -->
+  <!-- menu:jsonld:inicio -->
+  <script type="application/ld+json">
+  {
+      "@context": "https://schema.org",
+      "@type": "Menu",
+      "@id": "https://monolocrio.github.io/Ubicanos/Menu.html#menu",
+      "name": "Menú de Mono Loçrio",
+      "url": "https://monolocrio.github.io/Ubicanos/Menu.html",
+      "inLanguage": "es",
+      "hasMenuSection": [
+          {
+              "@type": "MenuSection",
+              "name": "Cócteles",
+              "hasMenuItem": [
+                  {
+                      "@type": "MenuItem",
+                      "name": "Cuba Libre con Botran 12 años",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "40",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Jägerbomb",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "40",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Mono Loçrio",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "35",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Tóxica",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "35",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Sky Blue Mary",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "35",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Cute Mango",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "35",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Banana Gin Pink",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "35",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Polvo de Bruja",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "35",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Mojito Sex",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "35",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Orgasmo",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "40",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Overol",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "45",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Octavos Preparados",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "35",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Ron Botran 12 Años a las Rocas",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "40",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Cuba Libre con Flor de Caña 7 Años",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "35",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Quetzalteca Preparada",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "35",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Purple Gin",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "30",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "XL Preparado",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "30",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Flor de Caña 7 Años a las Rocas",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "30",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Bloody Mary",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "30",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Vodka Naranja o Arándano",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "25",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Cuba Libre con Bacardí",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "25",
+                          "priceCurrency": "GTQ"
+                      }
+                  }
+              ]
+          },
+          {
+              "@type": "MenuSection",
+              "name": "Cervezas",
+              "hasMenuItem": [
+                  {
+                      "@type": "MenuItem",
+                      "name": "Monte Carlo",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "35",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Cabro",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "25",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Gallo",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "25",
+                          "priceCurrency": "GTQ"
+                      }
+                  }
+              ]
+          },
+          {
+              "@type": "MenuSection",
+              "name": "Micheladas",
+              "hasMenuItem": [
+                  {
+                      "@type": "MenuItem",
+                      "name": "Michelada Monte Carlo",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "50",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Michelada Gallo o Cabro",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "40",
+                          "priceCurrency": "GTQ"
+                      }
+                  }
+              ]
+          },
+          {
+              "@type": "MenuSection",
+              "name": "Combos",
+              "hasMenuItem": [
+                  {
+                      "@type": "MenuItem",
+                      "name": "Cubetazo de 6 Cervezas Gallo o Cabro",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "130",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "XL Botella + 3 Gaseosas",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "160",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Cubetazo de 6 Cervezas Monte Carlo",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "175",
+                          "priceCurrency": "GTQ"
+                      }
+                  }
+              ]
+          },
+          {
+              "@type": "MenuSection",
+              "name": "Ofertas",
+              "hasMenuItem": [
+                  {
+                      "@type": "MenuItem",
+                      "name": "2 Cubas Libres con Bacardí",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "40",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Promo 2 Mojito Sex",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "60",
+                          "priceCurrency": "GTQ"
+                      }
+                  }
+              ]
+          },
+          {
+              "@type": "MenuSection",
+              "name": "Directos",
+              "hasMenuItem": [
+                  {
+                      "@type": "MenuItem",
+                      "name": "Smirnoff",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "20",
+                          "priceCurrency": "GTQ"
+                      }
+                  }
+              ]
+          },
+          {
+              "@type": "MenuSection",
+              "name": "Tequila",
+              "hasMenuItem": [
+                  {
+                      "@type": "MenuItem",
+                      "name": "Shot de Tequila Rancho Escondido 2oz",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "15",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Shot de Tequila José Cuervo 2oz",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "25",
+                          "priceCurrency": "GTQ"
+                      }
+                  }
+              ]
+          },
+          {
+              "@type": "MenuSection",
+              "name": "Sin Alcohol",
+              "hasMenuItem": [
+                  {
+                      "@type": "MenuItem",
+                      "name": "Mineral",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "10",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Coca Cola",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "10",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "7 UP",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "10",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Agua Tónica",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "15",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Cimarrona",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "25",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Levanta Muertos",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "35",
+                          "priceCurrency": "GTQ"
+                      }
+                  }
+              ]
+          },
+          {
+              "@type": "MenuSection",
+              "name": "Comida",
+              "hasMenuItem": [
+                  {
+                      "@type": "MenuItem",
+                      "name": "Mollejitas",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "55",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Papas",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "60",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Papas con Alitas",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "90",
+                          "priceCurrency": "GTQ"
+                      }
+                  }
+              ]
+          }
+      ]
   }
-  .section-head h2{
-    font-family:'Permanent Marker', cursive;
-    font-size:1.35rem;
-    color:var(--gold-soft);
-    margin:0;
-    font-weight:400;
-  }
-  .section-head .rule{
-    flex:1;
-    height:0;
-    border-top:2px dashed var(--line);
-  }
+  </script>
+  <!-- menu:jsonld:fin -->
 
-  .menu-list{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
-    gap:0 32px;
-  }
-
-  /* ---------- ITEM DE LISTA ---------- */
-  .menu-item{
-    display:flex;
-    align-items:baseline;
-    gap:8px;
-    padding:9px 2px;
-    border-bottom:1px dashed var(--line);
-  }
-  .menu-item .name{
-    font-weight:700;
-    font-size:0.92rem;
-    color:var(--text-light);
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
-  .menu-item .leader{
-    flex:1;
-    border-bottom:2px dotted var(--bg-card-edge);
-    height:0;
-    margin-bottom:5px;
-    min-width:12px;
-  }
-  .menu-item .price{
-    font-weight:800;
-    font-size:0.92rem;
-    color:var(--gold);
-    white-space:nowrap;
-    flex-shrink:0;
-  }
-
-  .top-social{display:flex; gap:4px;}
-  .top-social a{color:var(--gold); display:flex; padding:6px;}
-  .top-social svg{width:22px; height:22px; fill:currentColor;}
-  .hidden-icons{position:absolute; width:0; height:0; overflow:hidden;}
-
-  /* ---------- REDES ---------- */
-  .social{max-width:1180px; margin:0 auto; padding:10px 20px 40px; text-align:center;}
-  .social h2{
-    font-family:'Permanent Marker', cursive;
-    font-weight:400;
-    font-size:1.5rem;
-    color:var(--gold);
-    margin:0 0 6px;
-  }
-  .social p{color:var(--text-muted); margin:0 0 6px;}
-  /* Cuatro redes del mismo tamaño: rejilla de 2 columnas, 1 en móvil. */
-  .social-links{
-    display:grid; grid-template-columns:repeat(2, 1fr); gap:12px;
-    max-width:620px; margin:16px auto 0;
-  }
-  .social-links .en{display:block; font-size:0.8rem; font-weight:700; opacity:0.85;}
-  @media (max-width:520px){
-    .social-links{grid-template-columns:1fr; max-width:320px;}
-  }
-  .social-links a{
-    display:flex; align-items:center; justify-content:center; gap:10px; text-align:center;
-    min-height:72px; /* los cuatro miden igual aunque TripAdvisor lleve dos líneas */
-    padding:12px 22px;
-    border:2px solid var(--gold);
-    border-radius:999px;
-    color:var(--gold);
-    font-weight:800;
-    text-decoration:none;
-  }
-  .social-links a:hover{background:var(--gold); color:var(--bg-deep);}
-  .social-links svg{width:1.2em; height:1.2em; fill:currentColor;}
-
-  footer{
-    text-align:center;
-    padding:30px 20px 40px;
-    color:var(--text-muted);
-    font-size:0.8rem;
-    border-top:1px solid var(--line);
-  }
-  footer strong{color:var(--gold);}
-
-  .brand-text .name{white-space:nowrap;}
-  @media (max-width:480px){
-    .top-inner{padding-left:16px; padding-right:12px;}
-    .brand{gap:8px;}
-    .top-social{gap:2px;}
-    .top-social a{padding:5px;}
-    .top-social svg{width:20px; height:20px;}
-    .brand-text .name{font-size:1.1rem;}
-    .hero h1{font-size:1.6rem;}
-  }
-</style>
+  <link rel="preload" href="fonts/permanent-marker-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
-<header class="top">
-  <div class="top-inner">
-    <div class="brand">
-      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M20 8c6 2 10 8 9 16-1 10-9 16-16 14C6 36 4 27 8 19 11 13 15 9 20 8Z" fill="var(--gold)"/>
-        <path d="M20 8c3 3 3 7 0 9" stroke="#10151f" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="16" cy="24" r="1.6" fill="#10151f"/>
-      </svg>
-      <div class="brand-text">
-        <span class="name">Mono Loçrio</span>
-        <span class="tag">Snack Bar</span>
-      </div>
-    </div>
-    <!-- Ninguna red es principal: el cliente elige su canal (decisión del dueño). -->
-    <nav class="top-social" aria-label="Redes">
-      <a href="https://www.facebook.com/profile.php?id=100089814626063" target="_blank" rel="noopener noreferrer" aria-label="Facebook · Mono Loçrio" title="Facebook · Mono Loçrio">
-        <svg viewBox="0 0 512 512" aria-hidden="true"><use href="#i-facebook"/></svg>
-      </a>
-      <a href="https://www.instagram.com/mono_locrio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @mono_locrio" title="Instagram @mono_locrio">
-        <svg viewBox="0 0 448 512" aria-hidden="true"><use href="#i-instagram"/></svg>
-      </a>
-      <a href="https://www.google.com/maps?cid=2767159237768950942" target="_blank" rel="noopener noreferrer" aria-label="Google Maps · Mono Loçrio" title="Google Maps · Mono Loçrio">
-        <svg viewBox="0 0 384 512" aria-hidden="true"><use href="#i-mapa"/></svg>
-      </a>
-      <a href="https://www.tripadvisor.com/Attraction_Review-g292008-d34871437" target="_blank" rel="noopener noreferrer" aria-label="Opiniones en TripAdvisor" title="Opiniones en TripAdvisor">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-estrella"/></svg>
-      </a>
-    </nav>
-  </div>
+<header class="cabecera">
+  <a href="./"><img src="img/logo-560.webp" alt="Mono Loçrio · Inicio" width="560" height="203"></a>
+  <nav aria-label="Principal">
+    <a href="Menu.html" aria-current="page">Menú</a>
+    <a href="./#como-llegar">Cómo llegar</a>
+  </nav>
+  <!-- Ninguna red es principal: el cliente elige su canal (decisión del dueño). -->
+  <nav class="cabecera-redes" aria-label="Redes">
+    <a href="https://www.facebook.com/profile.php?id=100089814626063" target="_blank" rel="noopener noreferrer" aria-label="Facebook · Mono Loçrio" title="Facebook · Mono Loçrio">
+      <svg class="icono" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-facebook"/></svg>
+    </a>
+    <a href="https://www.instagram.com/mono_locrio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @mono_locrio" title="Instagram @mono_locrio">
+      <svg class="icono" viewBox="0 0 448 512" aria-hidden="true"><use href="#i-instagram"/></svg>
+    </a>
+    <a href="https://www.google.com/maps?cid=2767159237768950942" target="_blank" rel="noopener noreferrer" aria-label="Google Maps · Mono Loçrio" title="Google Maps · Mono Loçrio">
+      <svg class="icono" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-mapa"/></svg>
+    </a>
+    <a href="https://www.tripadvisor.com/Attraction_Review-g292008-d34871437" target="_blank" rel="noopener noreferrer" aria-label="Opiniones en TripAdvisor" title="Opiniones en TripAdvisor">
+      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-estrella"/></svg>
+    </a>
+  </nav>
 </header>
 
 <!-- Íconos definidos una vez y reutilizados con <use>. -->
-<svg class="hidden-icons" aria-hidden="true">
+<svg class="oculto" aria-hidden="true">
   <symbol id="i-instagram" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol>
   <symbol id="i-mapa" viewBox="0 0 384 512"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></symbol>
   <symbol id="i-estrella" viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3"/></symbol>
   <symbol id="i-facebook" viewBox="0 0 512 512"><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5V334.2H141.4V256h52.8V222.3c0-87.1 39.4-127.5 125-127.5c16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1c-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287V510.1C413.8 494.8 512 386.9 512 256h0z"/></symbol>
 </svg>
 
-<div class="hero">
-  <h1>Nuestro Menú</h1>
-  <p>Panajachel, Sololá, Guatemala · Precios en Quetzales (Q)</p>
-</div>
+<main class="menu">
+  <div class="menu-cabeza">
+    <h1>Nuestro menú</h1>
+    <p class="tenue">Precios en quetzales (Q) · <a href="./#t-horario">Horario y ubicación</a></p>
+  </div>
 
-<div class="filters-wrap">
-  <div class="filters" id="filters"></div>
-</div>
+  <!-- Generado desde datos/menu.json con herramientas/generar-menu.php: no editar a mano. -->
+  <!-- menu:lista:inicio -->
+  <nav class="categorias" aria-label="Categorías del menú">
+    <a href="#cocteles">Cócteles</a>
+    <a href="#cervezas">Cervezas</a>
+    <a href="#micheladas">Micheladas</a>
+    <a href="#combos">Combos</a>
+    <a href="#ofertas">Ofertas</a>
+    <a href="#directos">Directos</a>
+    <a href="#tequila">Tequila</a>
+    <a href="#sin-alcohol">Sin Alcohol</a>
+    <a href="#comida">Comida</a>
+  </nav>
 
-<main id="sections"></main>
+  <section class="categoria" id="cocteles" aria-labelledby="t-cocteles">
+    <h2 id="t-cocteles">Cócteles</h2>
+    <ul class="productos">
+      <li class="producto"><span class="nombre">Cuba Libre con Botran 12 años</span><span class="precio">Q40</span></li>
+      <li class="producto"><span class="nombre">Jägerbomb</span><span class="precio">Q40</span></li>
+      <li class="producto casa"><span class="nombre">Mono Loçrio <span class="marca">De la casa</span></span><span class="precio">Q35</span></li>
+      <li class="producto casa"><span class="nombre">Tóxica <span class="marca">De la casa</span></span><span class="precio">Q35</span></li>
+      <li class="producto casa"><span class="nombre">Sky Blue Mary <span class="marca">De la casa</span></span><span class="precio">Q35</span></li>
+      <li class="producto casa"><span class="nombre">Cute Mango <span class="marca">De la casa</span></span><span class="precio">Q35</span></li>
+      <li class="producto casa"><span class="nombre">Banana Gin Pink <span class="marca">De la casa</span></span><span class="precio">Q35</span></li>
+      <li class="producto casa"><span class="nombre">Polvo de Bruja <span class="marca">De la casa</span></span><span class="precio">Q35</span></li>
+      <li class="producto casa"><span class="nombre">Mojito Sex <span class="marca">De la casa</span></span><span class="precio">Q35</span></li>
+      <li class="producto casa"><span class="nombre">Orgasmo <span class="marca">De la casa</span></span><span class="precio">Q40</span></li>
+      <li class="producto casa"><span class="nombre">Overol <span class="marca">De la casa</span></span><span class="precio">Q45</span></li>
+      <li class="producto"><span class="nombre">Octavos Preparados</span><span class="precio">Q35</span></li>
+      <li class="producto"><span class="nombre">Ron Botran 12 Años a las Rocas</span><span class="precio">Q40</span></li>
+      <li class="producto"><span class="nombre">Cuba Libre con Flor de Caña 7 Años</span><span class="precio">Q35</span></li>
+      <li class="producto"><span class="nombre">Quetzalteca Preparada</span><span class="precio">Q35</span></li>
+      <li class="producto casa"><span class="nombre">Purple Gin <span class="marca">De la casa</span></span><span class="precio">Q30</span></li>
+      <li class="producto"><span class="nombre">XL Preparado</span><span class="precio">Q30</span></li>
+      <li class="producto"><span class="nombre">Flor de Caña 7 Años a las Rocas</span><span class="precio">Q30</span></li>
+      <li class="producto"><span class="nombre">Bloody Mary</span><span class="precio">Q30</span></li>
+      <li class="producto"><span class="nombre">Vodka Naranja o Arándano</span><span class="precio">Q25</span></li>
+      <li class="producto"><span class="nombre">Cuba Libre con Bacardí</span><span class="precio">Q25</span></li>
+    </ul>
+  </section>
 
-<section class="social" aria-labelledby="t-social">
-  <h2 id="t-social">Encuéntranos</h2>
+  <section class="categoria" id="cervezas" aria-labelledby="t-cervezas">
+    <h2 id="t-cervezas">Cervezas</h2>
+    <ul class="productos">
+      <li class="producto"><span class="nombre">Monte Carlo</span><span class="precio">Q35</span></li>
+      <li class="producto"><span class="nombre">Cabro</span><span class="precio">Q25</span></li>
+      <li class="producto"><span class="nombre">Gallo</span><span class="precio">Q25</span></li>
+    </ul>
+  </section>
+
+  <section class="categoria" id="micheladas" aria-labelledby="t-micheladas">
+    <h2 id="t-micheladas">Micheladas</h2>
+    <ul class="productos">
+      <li class="producto"><span class="nombre">Michelada Monte Carlo</span><span class="precio">Q50</span></li>
+      <li class="producto"><span class="nombre">Michelada Gallo o Cabro</span><span class="precio">Q40</span></li>
+    </ul>
+  </section>
+
+  <section class="categoria" id="combos" aria-labelledby="t-combos">
+    <h2 id="t-combos">Combos</h2>
+    <ul class="productos">
+      <li class="producto"><span class="nombre">Cubetazo de 6 Cervezas Gallo o Cabro</span><span class="precio">Q130</span></li>
+      <li class="producto"><span class="nombre">XL Botella + 3 Gaseosas</span><span class="precio">Q160</span></li>
+      <li class="producto"><span class="nombre">Cubetazo de 6 Cervezas Monte Carlo</span><span class="precio">Q175</span></li>
+    </ul>
+  </section>
+
+  <section class="categoria" id="ofertas" aria-labelledby="t-ofertas">
+    <h2 id="t-ofertas">Ofertas</h2>
+    <ul class="productos">
+      <li class="producto"><span class="nombre">2 Cubas Libres con Bacardí</span><span class="precio">Q40</span></li>
+      <li class="producto"><span class="nombre">Promo 2 Mojito Sex</span><span class="precio">Q60</span></li>
+    </ul>
+  </section>
+
+  <section class="categoria" id="directos" aria-labelledby="t-directos">
+    <h2 id="t-directos">Directos</h2>
+    <ul class="productos">
+      <li class="producto"><span class="nombre">Smirnoff</span><span class="precio">Q20</span></li>
+    </ul>
+  </section>
+
+  <section class="categoria" id="tequila" aria-labelledby="t-tequila">
+    <h2 id="t-tequila">Tequila</h2>
+    <ul class="productos">
+      <li class="producto"><span class="nombre">Shot de Tequila Rancho Escondido 2oz</span><span class="precio">Q15</span></li>
+      <li class="producto"><span class="nombre">Shot de Tequila José Cuervo 2oz</span><span class="precio">Q25</span></li>
+    </ul>
+  </section>
+
+  <section class="categoria" id="sin-alcohol" aria-labelledby="t-sin-alcohol">
+    <h2 id="t-sin-alcohol">Sin Alcohol</h2>
+    <ul class="productos">
+      <li class="producto"><span class="nombre">Mineral</span><span class="precio">Q10</span></li>
+      <li class="producto"><span class="nombre">Coca Cola</span><span class="precio">Q10</span></li>
+      <li class="producto"><span class="nombre">7 UP</span><span class="precio">Q10</span></li>
+      <li class="producto"><span class="nombre">Agua Tónica</span><span class="precio">Q15</span></li>
+      <li class="producto"><span class="nombre">Cimarrona</span><span class="precio">Q25</span></li>
+      <li class="producto"><span class="nombre">Levanta Muertos</span><span class="precio">Q35</span></li>
+    </ul>
+  </section>
+
+  <section class="categoria" id="comida" aria-labelledby="t-comida">
+    <h2 id="t-comida">Comida</h2>
+    <ul class="productos">
+      <li class="producto"><span class="nombre">Mollejitas</span><span class="precio">Q55</span></li>
+      <li class="producto"><span class="nombre">Papas</span><span class="precio">Q60</span></li>
+      <li class="producto"><span class="nombre">Papas con Alitas</span><span class="precio">Q90</span></li>
+    </ul>
+  </section>
+  <!-- menu:lista:fin -->
+</main>
+
+<div class="cana"></div>
+
+<section class="seccion" aria-labelledby="t-redes">
+  <h2 id="t-redes">Encuéntranos</h2>
   <p>Etiquétanos o déjanos tu opinión donde prefieras.</p>
-  <p>Reservas y consultas por mensaje directo.</p>
+  <p class="tenue">Reservas y consultas por mensaje directo.</p>
   <!-- Ninguna red es principal: mismo tamaño y estilo para las cuatro. -->
-  <div class="social-links">
-    <a href="https://www.facebook.com/profile.php?id=100089814626063" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 512 512" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook
+  <div class="redes">
+    <a class="boton secundario" href="https://www.facebook.com/profile.php?id=100089814626063" target="_blank" rel="noopener noreferrer">
+      <svg class="icono" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook
     </a>
-    <a href="https://www.instagram.com/mono_locrio/" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 448 512" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram
+    <a class="boton secundario" href="https://www.instagram.com/mono_locrio/" target="_blank" rel="noopener noreferrer">
+      <svg class="icono" viewBox="0 0 448 512" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram
     </a>
-    <a href="https://www.google.com/maps?cid=2767159237768950942" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 384 512" aria-hidden="true"><use href="#i-mapa"/></svg>Google Maps
+    <a class="boton secundario" href="https://www.google.com/maps?cid=2767159237768950942" target="_blank" rel="noopener noreferrer">
+      <svg class="icono" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-mapa"/></svg>Google Maps
     </a>
-    <a href="https://www.tripadvisor.com/Attraction_Review-g292008-d34871437" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-estrella"/></svg>
+    <a class="boton secundario" href="https://www.tripadvisor.com/Attraction_Review-g292008-d34871437" target="_blank" rel="noopener noreferrer">
+      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-estrella"/></svg>
       <span>Opiniones en TripAdvisor<span class="en" lang="en">Reviews on TripAdvisor</span></span>
     </a>
   </div>
 </section>
 
-<footer>
-  © 2026 <strong>Mono Loçrio</strong> — Panajachel, Sololá, Guatemala · <a href="./">Horario y ubicación</a><br>
+<footer class="pie">
+  Mono Loçrio · Calle Santander, Panajachel, Guatemala · <a href="./">Horario y ubicación</a><br>
   Íconos: Font Awesome Free (CC BY 4.0)
 </footer>
-
-<script>
-// ---------------------------------------------------------------
-// DATOS: única fuente de productos y precios del menú. Solo cambian cuando lo pide el dueño.
-// ---------------------------------------------------------------
-const CATEGORY_META = {
-  "Coctel":      { label: "Cócteles" },
-  "Cerveza":     { label: "Cervezas" },
-  "Michelada":   { label: "Micheladas" },
-  "Combo":       { label: "Combos" },
-  "Oferta":      { label: "Ofertas" },
-  "Directo":     { label: "Directos" },
-  "Tequila":     { label: "Tequila" },
-  "Sin Alcohol": { label: "Sin Alcohol" },
-  "Comida":      { label: "Comida" },
-};
-const CATEGORY_ORDER = ["Coctel","Cerveza","Michelada","Combo","Oferta","Directo","Tequila","Sin Alcohol","Comida"];
-
-const PRODUCTS = [
-  {cat:"Cerveza", name:"Monte Carlo", price:35},
-  {cat:"Cerveza", name:"Cabro", price:25},
-  {cat:"Cerveza", name:"Gallo", price:25},
-  {cat:"Coctel", name:"Cuba Libre con Botran 12 años", price:40},
-  {cat:"Coctel", name:"Jägerbomb", price:40},
-  {cat:"Coctel", name:"Mono Loçrio", price:35},
-  {cat:"Coctel", name:"Tóxica", price:35},
-  {cat:"Coctel", name:"Sky Blue Mary", price:35},
-  {cat:"Coctel", name:"Cute Mango", price:35},
-  {cat:"Coctel", name:"Banana Gin Pink", price:35},
-  {cat:"Coctel", name:"Polvo de Bruja", price:35},
-  {cat:"Coctel", name:"Mojito Sex", price:35},
-  {cat:"Coctel", name:"Orgasmo", price:40},
-  {cat:"Coctel", name:"Overol", price:45},
-  {cat:"Coctel", name:"Octavos Preparados", price:35},
-  {cat:"Coctel", name:"Ron Botran 12 Años a las Rocas", price:40},
-  {cat:"Coctel", name:"Cuba Libre con Flor de Caña 7 Años", price:35},
-  {cat:"Coctel", name:"Quetzalteca Preparada", price:35},
-  {cat:"Coctel", name:"Purple Gin", price:30},
-  {cat:"Coctel", name:"XL Preparado", price:30},
-  {cat:"Coctel", name:"Flor de Caña 7 Años a las Rocas", price:30},
-  {cat:"Coctel", name:"Bloody Mary", price:30},
-  {cat:"Coctel", name:"Vodka Naranja o Arándano", price:25},
-  {cat:"Coctel", name:"Cuba Libre con Bacardí", price:25},
-  {cat:"Combo", name:"Cubetazo de 6 Cervezas Gallo o Cabro", price:130},
-  {cat:"Combo", name:"XL Botella + 3 Gaseosas", price:160},
-  {cat:"Combo", name:"Cubetazo de 6 Cervezas Monte Carlo", price:175},
-  {cat:"Comida", name:"Mollejitas", price:55},
-  {cat:"Comida", name:"Papas", price:60},
-  {cat:"Comida", name:"Papas con Alitas", price:90},
-  {cat:"Directo", name:"Smirnoff", price:20},
-  {cat:"Michelada", name:"Michelada Monte Carlo", price:50},
-  {cat:"Michelada", name:"Michelada Gallo o Cabro", price:40},
-  {cat:"Oferta", name:"2 Cubas Libres con Bacardí", price:40},
-  {cat:"Oferta", name:"Promo 2 Mojito Sex", price:60},
-  {cat:"Sin Alcohol", name:"Mineral", price:10},
-  {cat:"Sin Alcohol", name:"Coca Cola", price:10},
-  {cat:"Sin Alcohol", name:"7 UP", price:10},
-  {cat:"Sin Alcohol", name:"Agua Tónica", price:15},
-  {cat:"Sin Alcohol", name:"Cimarrona", price:25},
-  {cat:"Sin Alcohol", name:"Levanta Muertos", price:35},
-  {cat:"Tequila", name:"Shot de Tequila Rancho Escondido 2oz", price:15},
-  {cat:"Tequila", name:"Shot de Tequila José Cuervo 2oz", price:25},
-];
-
-function renderFilters(){
-  const wrap = document.getElementById('filters');
-  const allBtn = document.createElement('button');
-  allBtn.className = 'filter-btn active';
-  allBtn.dataset.cat = 'all';
-  allBtn.innerHTML = 'Todo';
-  wrap.appendChild(allBtn);
-
-  CATEGORY_ORDER.forEach(cat=>{
-    const meta = CATEGORY_META[cat];
-    const btn = document.createElement('button');
-    btn.className = 'filter-btn';
-    btn.dataset.cat = cat;
-    btn.innerHTML = `${meta.label}`;
-    wrap.appendChild(btn);
-  });
-
-  wrap.addEventListener('click', (e)=>{
-    const btn = e.target.closest('.filter-btn');
-    if(!btn) return;
-    wrap.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    const cat = btn.dataset.cat;
-    document.querySelectorAll('.section').forEach(sec=>{
-      sec.style.display = (cat==='all' || sec.dataset.cat===cat) ? '' : 'none';
-    });
-  });
-}
-
-function itemHTML(p){
-  return `
-    <div class="menu-item">
-      <span class="name">${p.name}</span>
-      <span class="leader"></span>
-      <span class="price">Q${p.price}</span>
-    </div>
-  `;
-}
-
-function renderSections(){
-  const main = document.getElementById('sections');
-  CATEGORY_ORDER.forEach(cat=>{
-    const items = PRODUCTS.filter(p=>p.cat===cat);
-    if(!items.length) return;
-    const meta = CATEGORY_META[cat];
-    const section = document.createElement('section');
-    section.className = 'section';
-    section.dataset.cat = cat;
-    section.innerHTML = `
-      <div class="section-head">
-        <h2>${meta.label}</h2>
-        <div class="rule"></div>
-      </div>
-      <div class="menu-list">
-        ${items.map(itemHTML).join('')}
-      </div>
-    `;
-    main.appendChild(section);
-  });
-}
-
-renderFilters();
-renderSections();
-</script>
 
 </body>
 </html>
