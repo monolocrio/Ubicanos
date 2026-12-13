@@ -131,7 +131,10 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 - Hecho: evaluación y plan; D1, D2 y D6 decididas; fase 0 completa (PR #5 y rama `fase-0-favicon`).
 - Hecho: maqueta de la fase 1 en `docs/maqueta/` (rama `fase-1-maqueta`), revisada a 360 y 1280 px con
   capturas de Edge headless. Paleta con contraste AA comprobado (mínimo: magenta sobre panel, 6,0:1).
-- Siguiente paso: que el dueño apruebe la maqueta y elija letra de títulos (A, B o C); después, fase 2.
+- Hecho: fases 2 y 3 juntas (rama `fase-2-3-inicio`): `css/estilos.css`, fuentes propias en `fonts/`, nuevo
+  inicio sin estilos en línea y CSP con `style-src 'self'; font-src 'self'`. Se unen porque una hoja de estilos
+  sin página que la use no se puede revisar.
+- Siguiente paso: fase 4, menú en HTML estático con `css/estilos.css` (necesita la lista de tragos de la casa).
 
 ## Decisiones
 
@@ -144,8 +147,13 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 | 2026-12-13 | Acentos del menú corregidos: Tóxica, Jägerbomb, José Cuervo, Bacardí | Aprobado por el dueño | Dueño |
 | 2026-12-13 | Sin `robots.txt` | Los buscadores solo lo leen en la raíz del dominio (`monolocrio.github.io/robots.txt`), no en `/Ubicanos/` | Claude |
 | 2026-12-13 | D6: hay logo oficial (plátano pixel art con bocadillo musical, "MONO LOÇRIO" a brocha, "SNACK BAR", amarillo neón sobre negro). Solo existe en JPG de 1536×556 reescalado | El dueño lo envió | Dueño |
-| 2026-12-13 | El concepto "Luz negra" se ajusta al logo: el amarillo neón pasa a color principal; magenta, verde UV y cian quedan como acentos secundarios. Permanent Marker es candidata para títulos (se parece al rótulo) | Coherencia con la marca existente | Claude, pendiente de aprobar en la maqueta |
+| 2026-12-13 | El concepto "Luz negra" se ajusta al logo: el amarillo neón pasa a color principal; magenta, verde UV y cian quedan como acentos secundarios. Permanent Marker es candidata para títulos (se parece al rótulo) | Coherencia con la marca existente | Dueño (aprobado) |
 | 2026-12-13 | Favicon (32 px) e ícono de Apple (180 px) recortados del logo, sin el bocadillo; enlazados con `<link>` porque `/favicon.ico` de la raíz no es de este sitio | Sin original vectorial, la cuadrícula del pixel art no se pudo reconstruir limpia | Claude |
+| 2026-12-13 | Letra de títulos: A · Permanent Marker (Apache 2.0, no OFL); texto en Nunito (OFL). Ambas servidas desde `fonts/` con su licencia | Elección del dueño en la maqueta | Dueño |
+| 2026-12-13 | Fondo de todas las páginas negro o casi negro (`#0b0b0d`), sin el tinte violeta de la maqueta | Pedido del dueño | Dueño |
+| 2026-12-13 | Logo: no hay original; se usa el JPG convertido a WebP (560 y 1120 px), fundido con `mix-blend-mode: screen` | El dueño no tiene otra versión | Dueño |
+| 2026-12-13 | `img/portada.jpg` sustituida por `portada-800.webp` y `portada-1600.webp` | Peso de la primera carga | Claude |
+| 2026-12-13 | D7 parcial: "la mayor parte son tragos de la casa, salvo tequila, cuba libre, etc.". Lista exacta pendiente de confirmar (ver Pendientes) | Respuesta del dueño | Dueño |
 
 ## Hallazgos de la revisión del 2026-12-13
 
@@ -158,6 +166,10 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 
 ## Pendientes
 
-- Decisiones D3, D4, D5 y D7.
+- Decisiones D3, D4 y D5.
+- D7: confirmar la lista de tragos de la casa. Propuesta: de la casa = Mono Loçrio, Tóxica, Sky Blue Mary,
+  Cute Mango, Banana Gin Pink, Polvo de Bruja, Overol, Purple Gin; no = Cuba Libre (las tres), Jägerbomb,
+  Bloody Mary, Ron Botran y Flor de Caña a las rocas, Vodka Naranja o Arándano; dudosos = Mojito Sex,
+  Orgasmo, Octavos Preparados, Quetzalteca Preparada, XL Preparado. Descripciones de una línea, del dueño.
 - Archivo original del logo (vectorial o PNG grande con fondo transparente), si existe.
 - Fotos nuevas (D5).
