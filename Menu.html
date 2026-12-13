@@ -13,6 +13,9 @@
 <meta property="og:description" content="Tragos de la casa y comida en Mono Loçrio, Panajachel.">
 <meta property="og:url" content="https://monolocrio.github.io/Ubicanos/Menu.html">
 <meta property="og:image" content="https://monolocrio.github.io/Ubicanos/img/og-mono-locrio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Interior de Mono Loçrio con murales de rock y luces de colores">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -210,7 +213,7 @@
         <circle cx="16" cy="24" r="1.6" fill="#10151f"/>
       </svg>
       <div class="brand-text">
-        <span class="name">Mono Locrio</span>
+        <span class="name">Mono Loçrio</span>
         <span class="tag">Snack Bar</span>
       </div>
     </div>
@@ -234,8 +237,7 @@
 
 <script>
 // ---------------------------------------------------------------
-// DATOS: cargados desde Productos_para_menu.xlsx (Categoria, Producto, Precio)
-// Reemplazar 'desc' e 'img' por contenido real antes de publicar.
+// DATOS: única fuente de productos y precios del menú. Solo cambian cuando lo pide el dueño.
 // ---------------------------------------------------------------
 const CATEGORY_META = {
   "Coctel":      { label: "Cócteles" },
@@ -255,9 +257,9 @@ const PRODUCTS = [
   {cat:"Cerveza", name:"Cabro", price:25},
   {cat:"Cerveza", name:"Gallo", price:25},
   {cat:"Coctel", name:"Cuba Libre con Botran 12 años", price:40},
-  {cat:"Coctel", name:"Jager Bom", price:40},
-  {cat:"Coctel", name:"Mono Locrio", price:35},
-  {cat:"Coctel", name:"Toxica", price:35},
+  {cat:"Coctel", name:"Jägerbomb", price:40},
+  {cat:"Coctel", name:"Mono Loçrio", price:35},
+  {cat:"Coctel", name:"Tóxica", price:35},
   {cat:"Coctel", name:"Sky Blue Mary", price:35},
   {cat:"Coctel", name:"Cute Mango", price:35},
   {cat:"Coctel", name:"Banana Gin Pink", price:35},
@@ -274,7 +276,7 @@ const PRODUCTS = [
   {cat:"Coctel", name:"Flor de Caña 7 Años a las Rocas", price:30},
   {cat:"Coctel", name:"Bloody Mary", price:30},
   {cat:"Coctel", name:"Vodka Naranja o Arándano", price:25},
-  {cat:"Coctel", name:"Cuba Libre con Bacardi", price:25},
+  {cat:"Coctel", name:"Cuba Libre con Bacardí", price:25},
   {cat:"Combo", name:"Cubetazo de 6 Cervezas Gallo o Cabro", price:130},
   {cat:"Combo", name:"XL Botella + 3 Gaseosas", price:160},
   {cat:"Combo", name:"Cubetazo de 6 Cervezas Monte Carlo", price:175},
@@ -284,7 +286,7 @@ const PRODUCTS = [
   {cat:"Directo", name:"Smirnoff", price:20},
   {cat:"Michelada", name:"Michelada Monte Carlo", price:50},
   {cat:"Michelada", name:"Michelada Gallo o Cabro", price:40},
-  {cat:"Oferta", name:"2 Cubas Libres con Bacardi", price:40},
+  {cat:"Oferta", name:"2 Cubas Libres con Bacardí", price:40},
   {cat:"Oferta", name:"Promo 2 Mojito Sex", price:60},
   {cat:"Sin Alcohol", name:"Mineral", price:10},
   {cat:"Sin Alcohol", name:"Coca Cola", price:10},
@@ -293,7 +295,7 @@ const PRODUCTS = [
   {cat:"Sin Alcohol", name:"Cimarrona", price:25},
   {cat:"Sin Alcohol", name:"Levanta Muertos", price:35},
   {cat:"Tequila", name:"Shot de Tequila Rancho Escondido 2oz", price:15},
-  {cat:"Tequila", name:"Shot de Tequila Jose Cuervo 2oz", price:25},
+  {cat:"Tequila", name:"Shot de Tequila José Cuervo 2oz", price:25},
 ];
 
 function renderFilters(){
