@@ -1,0 +1,163 @@
+/* Mono Loçrio · sistema visual común (fase 2 del plan rediseno-sitio).
+   Sin estilos en línea: la CSP de las páginas usa style-src 'self'. */
+
+@font-face {
+    font-family: 'Permanent Marker';
+    src: url('../fonts/permanent-marker-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Nunito';
+    src: url('../fonts/nunito-latin.woff2') format('woff2');
+    font-weight: 200 1000;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+    --fondo: #0b0b0d;
+    --panel: #18161d;
+    --borde: #2c2833;
+    --amarillo: #ffd60a;
+    --magenta: #ff4fb3;
+    --verde-uv: #8cff5a;
+    --cian: #4fe6ff;
+    --texto: #efeaf5;
+    --tenue: #b4aac4;
+    --cana-1: #6b4a22;
+    --cana-2: #a0743a;
+    --titulo: 'Permanent Marker', 'Comic Sans MS', cursive;
+    --cuerpo: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --brillo: 0 0 6px rgba(255, 214, 10, 0.55), 0 0 18px rgba(255, 214, 10, 0.25);
+    --ancho: 960px;
+    --alto-cabecera: 56px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--alto-cabecera); }
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: var(--cuerpo);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--cian); outline-offset: 3px; }
+img { max-width: 100%; height: auto; }
+
+.icono {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    vertical-align: -0.125em;
+}
+
+/* ---------- Cabecera común ---------- */
+.cabecera {
+    position: sticky; top: 0; z-index: 10;
+    min-height: var(--alto-cabecera);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 16px;
+    background: rgba(11, 11, 13, 0.92);
+    border-bottom: 1px solid var(--borde);
+}
+/* El logo trae fondo negro: "screen" lo funde con el fondo sin recortarlo. */
+.cabecera img { height: 40px; width: auto; display: block; mix-blend-mode: screen; }
+.cabecera nav { display: flex; gap: 16px; font-weight: 800; font-size: 0.95rem; }
+.cabecera nav a { text-decoration: none; padding: 8px 0; }
+.cabecera nav a:hover { color: var(--amarillo); }
+
+/* ---------- Portada ---------- */
+.portada {
+    min-height: calc(100svh - var(--alto-cabecera));
+    display: grid; place-items: center; text-align: center;
+    padding: 48px 20px;
+    background:
+        linear-gradient(rgba(11, 11, 13, 0.55), rgba(11, 11, 13, 0.92)),
+        url('../img/portada-800.webp') center / cover;
+}
+@media (min-width: 801px) {
+    .portada {
+        background:
+            linear-gradient(rgba(11, 11, 13, 0.55), rgba(11, 11, 13, 0.92)),
+            url('../img/portada-1600.webp') center / cover;
+    }
+}
+.portada h1 { margin: 0; }
+.portada h1 img { width: min(560px, 92vw); mix-blend-mode: screen; }
+.eslogan {
+    font-family: var(--titulo);
+    font-size: clamp(1.4rem, 5vw, 2.2rem);
+    color: var(--amarillo);
+    text-shadow: var(--brillo);
+    margin: 8px 0 4px;
+}
+.subtitulo { color: var(--texto); margin: 0 0 28px; font-weight: 700; }
+
+/* ---------- Botones ---------- */
+.botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.boton {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-width: 150px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    text-decoration: none;
+    border: 2px solid var(--amarillo);
+}
+.boton.principal { background: var(--amarillo); color: var(--fondo); box-shadow: var(--brillo); }
+.boton.secundario { color: var(--amarillo); }
+.boton:hover { transform: translateY(-1px); }
+
+/* ---------- Secciones ---------- */
+.cana {
+    height: 10px;
+    background: repeating-linear-gradient(90deg, var(--cana-1) 0 14px, var(--cana-2) 14px 16px, var(--cana-1) 16px 30px);
+    opacity: 0.7;
+}
+.seccion { padding: 48px 20px; max-width: var(--ancho); margin: 0 auto; text-align: center; }
+h2 {
+    font-family: var(--titulo);
+    font-weight: 400;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    color: var(--amarillo);
+    text-shadow: var(--brillo);
+    margin: 0 0 20px;
+}
+.destacado { font-size: clamp(1.2rem, 4.5vw, 1.8rem); font-weight: 800; margin: 0; }
+.dato-grande { font-size: clamp(1.6rem, 6vw, 2.4rem); font-weight: 800; color: var(--cian); margin: 4px 0; }
+.tenue { color: var(--tenue); margin: 0; }
+.seccion .botones { margin-top: 20px; }
+
+.mapa {
+    display: block;
+    width: 100%;
+    height: 320px;
+    margin-top: 24px;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+}
+
+.redes { display: flex; justify-content: center; gap: 24px; margin-top: 16px; }
+.redes a { font-size: 2.2rem; color: var(--cian); text-decoration: none; padding: 4px; }
+.redes a:hover { color: var(--amarillo); }
+
+/* ---------- Pie ---------- */
+.pie {
+    text-align: center;
+    padding: 32px 20px 48px;
+    color: var(--tenue);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--borde);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .boton:hover { transform: none; }
+}
