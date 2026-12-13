@@ -133,8 +133,10 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
   capturas de Edge headless. Paleta con contraste AA comprobado (mínimo: magenta sobre panel, 6,0:1).
 - Hecho: fases 2 y 3 juntas (rama `fase-2-3-inicio`): `css/estilos.css`, fuentes propias en `fonts/`, nuevo
   inicio sin estilos en línea y CSP con `style-src 'self'; font-src 'self'`. Se unen porque una hoja de estilos
-  sin página que la use no se puede revisar.
-- En curso: fase 4 (rama `fase-4-menu`, sale de `fase-2-3-inicio`): menú sin JavaScript generado desde
+  sin página que la use no se puede revisar. Fusionadas en `main` (PR #9 y #10).
+- Siguiente: fase 6 (inglés), en una rama que sale de `main` cuando la fase 4 esté fusionada. La 5 espera
+  las fotos.
+- En revisión: fase 4 (rama `fase-4-menu`, sale de `fase-2-3-inicio`): menú sin JavaScript generado desde
   `datos/menu.json`, chips con anclas, marca "De la casa", JSON-LD `Menu` y CSP como la del inicio.
   Las descripciones de los tragos de la casa se añaden en `datos/menu.json` cuando lleguen.
 
@@ -174,6 +176,10 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 | 2026-12-13 | Fase 4: productos y precios en una lista única, `datos/menu.json`; `herramientas/generar-menu.php` escribe la lista y el JSON-LD de `Menu.html` entre marcadores y el CI falla si no está regenerado. Sustituye a "productos escritos a mano en el HTML" (sección 4) porque con inglés (D4) habría dos listas de precios. No cambia la escala E1 del ADR: PHP sin dependencias y la salida se commitea | Dueño eligió "lista única" frente a "dos páginas a mano" | Dueño |
 | 2026-12-13 | Menú: chips fijos bajo la cabecera con desplazamiento lateral en móvil; orden de categorías y productos sin cambios; título "Nuestro menú" (antes "Nuestro Menú") y enlace "Horario y ubicación" en lugar de repetir el horario | Hallazgos de la revisión del 2026-12-13 | Claude |
 | 2026-12-13 | Kit de marca para redes fuera del repositorio, en `C:\Users\ADMIN\Documents\MonoLocrio-marca` (los PNG no son del sitio y engordarían el historial). Solo usa datos ya confirmados en el sitio | Pedido del dueño; carpeta según recomendación | Dueño |
+| 2026-12-13 | Fase 6 después de fusionar la fase 4 (necesita su generador), en rama nueva desde `main` | La 5 espera fotos; evitar rebasar sobre una rama en revisión | Dueño |
+| 2026-12-13 | Fase 6: inicio y menú en `/en/`, con `hreflang` y selector de idioma en las dos páginas. El horario pasa a vivir también en la versión inglesa (se actualizan las invariantes de `.claude/CLAUDE.md`) | Aprobada la recomendación | Dueño |
+| 2026-12-13 | Fase 6: nombres propios de productos (cócteles, marcas) sin traducir; se traducen categorías y platos genéricos con un campo opcional `nombre_en` en `datos/menu.json`, y sin él se usa el nombre en español | Aprobada la recomendación | Dueño |
+| 2026-12-13 | Fase 6: Claude traduce los textos ya aprobados en español, sin añadir datos; el dueño da el visto bueno en el PR antes de fusionar | Aprobada la recomendación | Dueño |
 
 ## Hallazgos de la revisión del 2026-12-13
 
