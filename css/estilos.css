@@ -185,7 +185,6 @@ h2 {
 }
 
 /* ---------- Menú (Menu.html; la lista la genera herramientas/generar-menu.php) ---------- */
-.cabecera nav a[aria-current="page"] { color: var(--amarillo); }
 /* Ancho común para que quepan los 9 chips en escritorio; la lista va más estrecha para leer nombre y precio juntos. */
 .menu { max-width: var(--ancho); margin: 0 auto; padding: 32px 16px 48px; }
 .menu-cabeza { text-align: center; margin-bottom: 20px; }
