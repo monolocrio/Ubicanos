@@ -153,6 +153,16 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 | 2026-12-13 | Fondo de todas las páginas negro o casi negro (`#0b0b0d`), sin el tinte violeta de la maqueta | Pedido del dueño | Dueño |
 | 2026-12-13 | Logo: no hay original; se usa el JPG convertido a WebP (560 y 1120 px), fundido con `mix-blend-mode: screen` | El dueño no tiene otra versión | Dueño |
 | 2026-12-13 | `img/portada.jpg` sustituida por `portada-800.webp` y `portada-1600.webp` | Peso de la primera carga | Claude |
+| 2026-12-13 | Captación: redes subidas en el inicio (botón de Instagram en la portada, ícono en la cabecera, sección de redes justo tras el horario con texto visible) y bloque de redes en el menú. Va en `fase-2-3-inicio` para no resolver conflictos dos veces | Respuesta del dueño | Dueño |
+| 2026-12-13 | El `h1` del inicio pasa de imagen a logo + eslogan en texto ("Tu rincón de rock en Panajachel"); logo al lado del texto desde 900 px, apilado en móvil | Pedido del dueño (SEO) | Dueño |
+| 2026-12-13 | Sin dominio propio por ahora (presupuesto cero) | Respuesta del dueño | Dueño |
+| 2026-12-13 | D3: las fechas de música en vivo se anuncian solo en Instagram. Botón de portada "Música en vivo: síguenos en Instagram"; subtítulo "Tragos de la casa, buena comida y música en vivo" | Documento de contexto del dueño | Dueño |
+| 2026-12-13 | Redes en orden fijo, con texto visible: Instagram (principal, botón relleno), Facebook, Google Maps, TripAdvisor ("Opiniones en TripAdvisor"). Las cuatro en `sameAs` del JSON-LD | Documento de contexto del dueño | Dueño |
+| 2026-12-13 | **Sustituye a las dos filas anteriores:** el cliente elige su canal, ninguna red es principal. Cabecera con 4 íconos iguales (Facebook, Instagram, Google Maps, TripAdvisor); portada solo con "Ver menú" y "Cómo llegar"; sección "Encuéntranos" con 4 botones iguales; "El lugar" dice "Algunas noches hay música en vivo. Síguenos en tu red favorita para enterarte."; en el menú, el mismo bloque con "Etiquétanos o déjanos tu opinión donde prefieras"; TripAdvisor también en inglés ("Reviews on TripAdvisor") | Pedido del dueño | Dueño |
+| 2026-12-13 | JSON-LD con `geo` 14.7418022, -91.1583347 | Documento de contexto del dueño | Dueño |
+| 2026-12-13 | Sección "El lugar" con texto de Claude a partir de los datos del documento del dueño (sin murales ni caña, no confirmados). Revisar en el PR antes de fusionar | Pedido del dueño | Claude (pendiente de visto bueno) |
+| 2026-12-13 | EXIF quitado de `20250122_203040.jpg` (tenía GPS, fecha y modelo del móvil) sin recomprimir; el resto de imágenes no tenía metadatos. El historial de git conserva la versión con EXIF | Documento de contexto del dueño | Dueño |
+| 2026-12-13 | Botón "Déjanos una reseña en Google" queda fuera hasta que el dueño saque el enlace desde su ficha | Solo el dueño tiene acceso a la ficha | Dueño |
 | 2026-12-13 | D7 parcial: "la mayor parte son tragos de la casa, salvo tequila, cuba libre, etc.". Lista exacta pendiente de confirmar (ver Pendientes) | Respuesta del dueño | Dueño |
 
 ## Hallazgos de la revisión del 2026-12-13
@@ -173,3 +183,10 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
   Orgasmo, Octavos Preparados, Quetzalteca Preparada, XL Preparado. Descripciones de una línea, del dueño.
 - Archivo original del logo (vectorial o PNG grande con fondo transparente), si existe.
 - Fotos nuevas (D5).
+- `priceRange` del JSON-LD: el dueño da el trago más barato y el plato más caro; no se deduce del menú.
+- Enlace de reseñas de Google (desde la ficha, "Pedir reseñas").
+- Visto bueno del texto de "El lugar" (en el HTML desde el 2026-12-13, por pedido del dueño).
+- Enlace de TripAdvisor: `https://www.tripadvisor.com/Attraction_Review-g292008-d34871437`, elegido por el dueño.
+  TripAdvisor responde 403 a todo cliente automático (curl, WebFetch y lychee), así que solo se puede
+  comprobar en un navegador.
+- Facebook: cambiar el enlace a facebook.com/monolocrio cuando exista ese usuario.

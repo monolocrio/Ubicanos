@@ -46,6 +46,11 @@
         "addressRegion": "Sololá",
         "addressCountry": "GT"
       },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 14.7418022,
+        "longitude": -91.1583347
+      },
       "hasMap": "https://www.google.com/maps?cid=2767159237768950942",
       "openingHoursSpecification": [
         {
@@ -57,7 +62,9 @@
       ],
       "sameAs": [
         "https://www.instagram.com/mono_locrio/",
-        "https://www.facebook.com/profile.php?id=100089814626063"
+        "https://www.facebook.com/profile.php?id=100089814626063",
+        "https://www.google.com/maps?cid=2767159237768950942",
+        "https://www.tripadvisor.com/Attraction_Review-g292008-d34871437"
       ]
     }
     </script>
@@ -75,14 +82,39 @@
         <a href="Menu.html">Menú</a>
         <a href="#como-llegar">Cómo llegar</a>
     </nav>
+    <!-- Ninguna red es principal: el cliente elige su canal (decisión del dueño). -->
+    <nav class="cabecera-redes" aria-label="Redes">
+        <a href="https://www.facebook.com/profile.php?id=100089814626063" target="_blank" rel="noopener noreferrer" aria-label="Facebook · Mono Loçrio" title="Facebook · Mono Loçrio">
+            <svg class="icono" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-facebook"/></svg>
+        </a>
+        <a href="https://www.instagram.com/mono_locrio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @mono_locrio" title="Instagram @mono_locrio">
+            <svg class="icono" viewBox="0 0 448 512" aria-hidden="true"><use href="#i-instagram"/></svg>
+        </a>
+        <a href="https://www.google.com/maps?cid=2767159237768950942" target="_blank" rel="noopener noreferrer" aria-label="Google Maps · Mono Loçrio" title="Google Maps · Mono Loçrio">
+            <svg class="icono" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-mapa"/></svg>
+        </a>
+        <a href="https://www.tripadvisor.com/Attraction_Review-g292008-d34871437" target="_blank" rel="noopener noreferrer" aria-label="Opiniones en TripAdvisor" title="Opiniones en TripAdvisor">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-estrella"/></svg>
+        </a>
+    </nav>
 </header>
+
+<!-- Íconos definidos una vez y reutilizados con <use>. -->
+<svg class="oculto" aria-hidden="true">
+    <symbol id="i-instagram" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol>
+    <symbol id="i-mapa" viewBox="0 0 384 512"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></symbol>
+    <symbol id="i-estrella" viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 512 512"><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5V334.2H141.4V256h52.8V222.3c0-87.1 39.4-127.5 125-127.5c16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1c-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287V510.1C413.8 494.8 512 386.9 512 256h0z"/></symbol>
+</svg>
 
 <main>
     <div class="portada">
         <div>
-            <h1><img src="img/logo-560.webp" srcset="img/logo-560.webp 560w, img/logo-1120.webp 1120w" sizes="(max-width: 608px) 92vw, 560px" alt="Mono Loçrio · Snack Bar" width="560" height="203"></h1>
-            <p class="eslogan">Tu rincón de rock en Panajachel</p>
-            <p class="subtitulo">Tragos de la casa, comida y música en vivo</p>
+            <h1>
+                <img src="img/logo-560.webp" srcset="img/logo-560.webp 560w, img/logo-1120.webp 1120w" sizes="(max-width: 608px) 92vw, 560px" alt="Mono Loçrio" width="560" height="203">
+                <span class="eslogan">Tu rincón de rock en Panajachel</span>
+            </h1>
+            <p class="subtitulo">Tragos de la casa, buena comida y música en vivo</p>
             <div class="botones">
                 <a class="boton principal" href="Menu.html">Ver menú</a>
                 <a class="boton secundario" href="#como-llegar">Cómo llegar</a>
@@ -101,31 +133,51 @@
 
     <div class="cana"></div>
 
+    <section class="seccion" aria-labelledby="t-redes">
+        <h2 id="t-redes">Encuéntranos</h2>
+        <p class="tenue">Reservas y consultas por mensaje directo.</p>
+        <!-- Ninguna red es principal: mismo tamaño y estilo para las cuatro. -->
+        <div class="redes">
+            <a class="boton secundario" href="https://www.facebook.com/profile.php?id=100089814626063" target="_blank" rel="noopener noreferrer">
+                <svg class="icono" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook
+            </a>
+            <a class="boton secundario" href="https://www.instagram.com/mono_locrio/" target="_blank" rel="noopener noreferrer">
+                <svg class="icono" viewBox="0 0 448 512" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram
+            </a>
+            <a class="boton secundario" href="https://www.google.com/maps?cid=2767159237768950942" target="_blank" rel="noopener noreferrer">
+                <svg class="icono" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-mapa"/></svg>Google Maps
+            </a>
+            <a class="boton secundario" href="https://www.tripadvisor.com/Attraction_Review-g292008-d34871437" target="_blank" rel="noopener noreferrer">
+                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-estrella"/></svg>
+                <span>Opiniones en TripAdvisor<span class="en" lang="en">Reviews on TripAdvisor</span></span>
+            </a>
+        </div>
+    </section>
+
+    <div class="cana"></div>
+
+    <section class="seccion" aria-labelledby="t-lugar">
+        <h2 id="t-lugar">El lugar</h2>
+        <div class="texto">
+            <p>Mono Loçrio es un bar de rock en Calle Santander, frente a la Escuela Central, en Panajachel, a orillas del Lago de Atitlán.</p>
+            <p>Tragos de la casa, comida para compartir y rock de miércoles a domingo: tu plan para la vida nocturna en Panajachel.</p>
+            <p>Algunas noches hay música en vivo. Síguenos en tu red favorita para enterarte.</p>
+        </div>
+    </section>
+
+    <div class="cana"></div>
+
     <section class="seccion" id="como-llegar" aria-labelledby="t-llegar">
         <h2 id="t-llegar">Cómo llegar</h2>
         <p class="destacado">Calle Santander, frente a la Escuela Central</p>
         <p class="tenue">Panajachel, Sololá, Guatemala</p>
         <div class="botones">
             <a class="boton secundario" href="https://www.google.com/maps?cid=2767159237768950942" target="_blank" rel="noopener noreferrer">
-                <svg class="icono" viewBox="0 0 384 512" aria-hidden="true"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></svg>Abrir en Google Maps
+                <svg class="icono" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-mapa"/></svg>Abrir en Google Maps
             </a>
+            <!-- Pendiente: botón "Déjanos una reseña en Google" cuando el dueño dé el enlace de "Pedir reseñas" de la ficha. -->
         </div>
         <iframe class="mapa" title="Mapa de Mono Loçrio en Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d371.9120492031944!2d-91.15819263178656!3d14.741872975855673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85894b6850c9c819%3A0x2666ecaa6c28b49e!2sMono%20Lo%C3%A7rio!5e0!3m2!1ses-419!2sgt!4v1743043100372!5m2!1ses-419!2sgt" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </section>
-
-    <div class="cana"></div>
-
-    <section class="seccion" aria-labelledby="t-redes">
-        <h2 id="t-redes">Síguenos y escríbenos</h2>
-        <p class="tenue">Para consultas y reservas, escríbenos por mensaje directo.</p>
-        <div class="redes">
-            <a href="https://www.instagram.com/mono_locrio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @mono_locrio" title="Instagram @mono_locrio">
-                <svg class="icono" viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
-            </a>
-            <a href="https://www.facebook.com/profile.php?id=100089814626063" target="_blank" rel="noopener noreferrer" aria-label="Facebook Mono Loçrio" title="Facebook Mono Loçrio">
-                <svg class="icono" viewBox="0 0 512 512" aria-hidden="true"><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5V334.2H141.4V256h52.8V222.3c0-87.1 39.4-127.5 125-127.5c16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1c-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287V510.1C413.8 494.8 512 386.9 512 256h0z"/></svg>
-            </a>
-        </div>
     </section>
 </main>
 

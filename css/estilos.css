@@ -68,9 +68,21 @@ img { max-width: 100%; height: auto; }
 }
 /* El logo trae fondo negro: "screen" lo funde con el fondo sin recortarlo. */
 .cabecera img { height: 40px; width: auto; display: block; mix-blend-mode: screen; }
-.cabecera nav { display: flex; gap: 16px; font-weight: 800; font-size: 0.95rem; }
+.cabecera nav { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 0.95rem; }
 .cabecera nav a { text-decoration: none; padding: 8px 0; }
 .cabecera nav a:hover { color: var(--amarillo); }
+.cabecera > nav:first-of-type { margin-left: auto; }
+.cabecera-redes { gap: 6px; }
+.cabecera-redes a { font-size: 1.25rem; line-height: 1; padding: 8px 6px; color: var(--cian); }
+/* En móvil no caben logo, enlaces y cuatro íconos en una fila: los íconos pasan a una segunda. */
+@media (max-width: 600px) {
+    :root { --alto-cabecera: 96px; }
+    .cabecera { flex-wrap: wrap; row-gap: 0; }
+    .cabecera-redes { width: 100%; justify-content: center; gap: 20px; }
+    .cabecera-redes a { padding: 6px; }
+}
+
+.oculto { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* ---------- Portada ---------- */
 .portada {
@@ -88,14 +100,24 @@ img { max-width: 100%; height: auto; }
             url('../img/portada-1600.webp') center / cover;
     }
 }
-.portada h1 { margin: 0; }
+/* h1 = logo (alt "Mono Loçrio") + eslogan en texto real, para buscadores y lectores de pantalla. */
+.portada h1 {
+    margin: 0 0 8px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-weight: 400;
+}
 .portada h1 img { width: min(560px, 92vw); mix-blend-mode: screen; }
 .eslogan {
     font-family: var(--titulo);
     font-size: clamp(1.4rem, 5vw, 2.2rem);
+    line-height: 1.2;
     color: var(--amarillo);
     text-shadow: var(--brillo);
-    margin: 8px 0 4px;
+}
+@media (min-width: 900px) {
+    .portada h1 { flex-direction: row; gap: 28px; text-align: left; }
+    .portada h1 img { width: 440px; }
+    .eslogan { max-width: 11em; }
 }
 .subtitulo { color: var(--texto); margin: 0 0 28px; font-weight: 700; }
 
@@ -110,6 +132,10 @@ img { max-width: 100%; height: auto; }
     font-size: 1.05rem;
     text-decoration: none;
     border: 2px solid var(--amarillo);
+    text-align: center;
+}
+@media (max-width: 420px) {
+    .boton { padding: 12px 18px; }
 }
 .boton.principal { background: var(--amarillo); color: var(--fondo); box-shadow: var(--brillo); }
 .boton.secundario { color: var(--amarillo); }
@@ -135,6 +161,20 @@ h2 {
 .tenue { color: var(--tenue); margin: 0; }
 .seccion .botones { margin-top: 20px; }
 
+/* Cuatro redes del mismo tamaño: rejilla de 2 columnas, 1 en móvil. */
+.redes {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    max-width: 620px; margin: 20px auto 0;
+}
+/* Alto fijo: el de TripAdvisor lleva una segunda línea en inglés y los cuatro deben medir igual. */
+.redes .boton { min-width: 0; min-height: 72px; padding-top: 8px; padding-bottom: 8px; }
+.redes .en { display: block; font-size: 0.8rem; font-weight: 700; opacity: 0.85; }
+@media (max-width: 520px) {
+    .redes { grid-template-columns: 1fr; max-width: 320px; }
+}
+.texto { max-width: 38em; margin: 0 auto; font-size: 1.05rem; }
+.texto p { margin: 0 0 12px; }
+
 .mapa {
     display: block;
     width: 100%;
@@ -144,9 +184,6 @@ h2 {
     border-radius: 16px;
 }
 
-.redes { display: flex; justify-content: center; gap: 24px; margin-top: 16px; }
-.redes a { font-size: 2.2rem; color: var(--cian); text-decoration: none; padding: 4px; }
-.redes a:hover { color: var(--amarillo); }
 
 /* ---------- Pie ---------- */
 .pie {
