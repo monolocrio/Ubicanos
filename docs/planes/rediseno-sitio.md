@@ -129,7 +129,9 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 ## Estado
 
 - Hecho: evaluación y plan; D1, D2 y D6 decididas; fase 0 completa (PR #5 y rama `fase-0-favicon`).
-- Siguiente paso: maqueta de la fase 1 en `docs/maqueta/` (rama `fase-1-maqueta`).
+- Hecho: maqueta de la fase 1 en `docs/maqueta/` (rama `fase-1-maqueta`), revisada a 360 y 1280 px con
+  capturas de Edge headless. Paleta con contraste AA comprobado (mínimo: magenta sobre panel, 6,0:1).
+- Siguiente paso: que el dueño apruebe la maqueta y elija letra de títulos (A, B o C); después, fase 2.
 
 ## Decisiones
 
