@@ -108,7 +108,10 @@ $jsonld = json_encode([
 $jsonld = "<script type=\"application/ld+json\">\n$jsonld\n</script>";
 
 // ---------- Sustituir entre marcadores ----------
-$html = (string) file_get_contents($rutaHtml);
+// En Windows git entrega CRLF (core.autocrlf) y en el CI LF: se trabaja con LF y se conserva el del archivo.
+$html  = (string) file_get_contents($rutaHtml);
+$eol   = str_contains($html, "\r\n") ? "\r\n" : "\n";
+$html  = str_replace("\r\n", "\n", $html);
 $nuevo = $html;
 foreach (['jsonld' => $jsonld, 'lista' => $lista] as $nombre => $contenido) {
     // El contenido toma la sangría del marcador de inicio; las líneas vacías quedan sin espacios.
@@ -128,6 +131,6 @@ if ($comprobar) {
 if ($nuevo === $html) {
     echo "Menu.html ya estaba al día.\n";
 } else {
-    file_put_contents($rutaHtml, $nuevo);
+    file_put_contents($rutaHtml, str_replace("\n", $eol, $nuevo));
     echo "Menu.html actualizado desde datos/menu.json.\n";
 }
