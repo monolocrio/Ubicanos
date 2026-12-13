@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Maqueta · Mono Loçrio · Fase 1 (no publicada)</title>
+    <!-- Solo en la maqueta: las fuentes elegidas se servirán desde el propio sitio en la fase 2. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Knewave&family=Nunito:wght@400;700;800&family=Permanent+Marker&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            --fondo: #0d0a12;
+            --panel: #1a1424;
+            --borde: #2e2540;
+            --amarillo: #ffd60a;
+            --magenta: #ff4fb3;
+            --verde-uv: #8cff5a;
+            --cian: #4fe6ff;
+            --texto: #efeaf5;
+            --tenue: #b4aac4;
+            --cana-1: #6b4a22;
+            --cana-2: #a0743a;
+            --titulo: 'Permanent Marker', cursive;
+            --cuerpo: 'Nunito', system-ui, sans-serif;
+            --brillo: 0 0 6px rgba(255, 214, 10, 0.55), 0 0 18px rgba(255, 214, 10, 0.25);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+        body {
+            margin: 0;
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: var(--cuerpo);
+            line-height: 1.55;
+        }
+        a { color: inherit; }
+        a:focus-visible { outline: 2px solid var(--cian); outline-offset: 3px; }
+
+        .aviso {
+            background: var(--magenta);
+            color: var(--fondo);
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 6px 12px;
+        }
+
+        /* ---------- Cabecera común ---------- */
+        .cabecera {
+            position: sticky; top: 0; z-index: 10;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 8px 16px;
+            background: rgba(13, 10, 18, 0.92);
+            border-bottom: 1px solid var(--borde);
+        }
+        /* El logo trae fondo negro: "screen" lo funde con el fondo oscuro sin recortarlo. */
+        .cabecera img { height: 40px; width: auto; mix-blend-mode: screen; display: block; }
+        .cabecera nav { display: flex; gap: 16px; font-weight: 800; font-size: 0.95rem; }
+        .cabecera nav a { text-decoration: none; padding: 8px 0; }
+        .cabecera nav a:hover { color: var(--amarillo); }
+
+        /* ---------- Portada ---------- */
+        .portada {
+            min-height: calc(100svh - 56px);
+            display: grid; place-items: center; text-align: center;
+            padding: 48px 20px;
+            background:
+                linear-gradient(rgba(13, 10, 18, 0.55), rgba(13, 10, 18, 0.92)),
+                url('../../img/portada.jpg') center / cover;
+        }
+        .portada h1 { margin: 0; }
+        .portada h1 img { width: min(560px, 92vw); height: auto; mix-blend-mode: screen; }
+        .eslogan {
+            font-family: var(--titulo);
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            color: var(--amarillo);
+            text-shadow: var(--brillo);
+            margin: 8px 0 28px;
+        }
+        .botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+        .boton {
+            display: inline-block;
+            min-width: 150px;
+            padding: 14px 24px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            text-decoration: none;
+            border: 2px solid var(--amarillo);
+        }
+        .boton.principal { background: var(--amarillo); color: var(--fondo); box-shadow: var(--brillo); }
+        .boton.secundario { color: var(--amarillo); }
+        .boton:hover { transform: translateY(-1px); }
+        @media (prefers-reduced-motion: reduce) { .boton:hover { transform: none; } }
+
+        /* ---------- Secciones ---------- */
+        .cana {
+            height: 10px;
+            background: repeating-linear-gradient(90deg, var(--cana-1) 0 14px, var(--cana-2) 14px 16px, var(--cana-1) 16px 30px);
+            opacity: 0.7;
+        }
+        section { padding: 48px 20px; max-width: 960px; margin: 0 auto; }
+        h2 {
+            font-family: var(--titulo);
+            font-weight: 400;
+            font-size: clamp(1.6rem, 5vw, 2.2rem);
+            color: var(--amarillo);
+            text-shadow: var(--brillo);
+            margin: 0 0 20px;
+            text-align: center;
+        }
+
+        .horario { text-align: center; }
+        .horario .dias { font-size: clamp(1.3rem, 4.5vw, 1.8rem); font-weight: 800; margin: 0; }
+        .horario .horas { font-size: clamp(1.6rem, 6vw, 2.4rem); font-weight: 800; color: var(--cian); margin: 4px 0; }
+        .horario .cerrado { color: var(--tenue); margin: 0; }
+
+        /* ---------- Menú ---------- */
+        .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 24px; }
+        .chips a {
+            flex: 0 0 auto;
+            padding: 8px 16px;
+            border: 1px solid var(--borde);
+            border-radius: 999px;
+            background: var(--panel);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .chips a[aria-current="true"] { background: var(--amarillo); color: var(--fondo); border-color: var(--amarillo); }
+        .categoria {
+            font-family: var(--titulo);
+            font-weight: 400;
+            font-size: 1.5rem;
+            color: var(--magenta);
+            margin: 0 0 8px;
+        }
+        .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 40px; }
+        @media (min-width: 720px) { .lista { grid-template-columns: 1fr 1fr; } }
+        .lista li {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2px 16px;
+            align-items: baseline;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--borde);
+        }
+        /* Los nombres largos pasan a dos líneas; nunca se cortan con "…". */
+        .lista .nombre { font-weight: 700; }
+        .lista .precio { font-weight: 800; color: var(--amarillo); white-space: nowrap; }
+        .lista .desc { grid-column: 1 / -1; color: var(--tenue); font-size: 0.9rem; font-style: italic; }
+        .casa {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--verde-uv);
+            color: var(--verde-uv);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            vertical-align: 2px;
+        }
+        .nota-maqueta {
+            border: 2px dashed var(--magenta);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: var(--texto);
+            font-size: 0.9rem;
+            margin: 0 0 24px;
+        }
+
+        /* ---------- Comparativa de fuentes ---------- */
+        .fuentes { display: grid; gap: 16px; }
+        @media (min-width: 720px) { .fuentes { grid-template-columns: repeat(3, 1fr); } }
+        .fuente {
+            background: var(--panel);
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+        .fuente .muestra { font-size: 2rem; color: var(--amarillo); text-shadow: var(--brillo); margin: 0; line-height: 1.2; }
+        .fuente .muestra-2 { font-size: 1.1rem; color: var(--magenta); margin: 8px 0 12px; }
+        .fuente .etiqueta { color: var(--tenue); font-size: 0.85rem; margin: 0; }
+        .f-a { font-family: 'Permanent Marker', cursive; }
+        .f-b { font-family: 'Knewave', cursive; }
+        .f-c { font-family: 'Sedgwick Ave Display', cursive; }
+
+        .paleta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
+        .color { width: 96px; text-align: center; font-size: 0.78rem; color: var(--tenue); }
+        .c-fondo { background: var(--fondo); } .c-amarillo { background: var(--amarillo); } .c-magenta { background: var(--magenta); }
+        .c-verde { background: var(--verde-uv); } .c-cian { background: var(--cian); } .c-cana { background: var(--cana-2); }
+        .color span { display: block; height: 48px; border-radius: 10px; border: 1px solid var(--borde); margin-bottom: 4px; }
+
+        footer { text-align: center; padding: 32px 20px 48px; color: var(--tenue); font-size: 0.9rem; }
+        footer .redes { display: flex; justify-content: center; gap: 20px; margin-bottom: 12px; font-weight: 800; }
+        footer .redes a { color: var(--cian); }
+    </style>
+</head>
+<body>
+
+<p class="aviso">MAQUETA · Fase 1 · No publicada · Para aprobar colores, letras y estructura</p>
+
+<header class="cabecera">
+    <a href="#inicio"><img src="logo.jpg" alt="Mono Loçrio · Inicio" width="1536" height="556"></a>
+    <nav aria-label="Principal">
+        <a href="#menu">Menú</a>
+        <a href="#como-llegar">Cómo llegar</a>
+    </nav>
+</header>
+
+<main>
+    <div class="portada" id="inicio">
+        <div>
+            <h1><img src="logo.jpg" alt="Mono Loçrio · Snack Bar" width="1536" height="556"></h1>
+            <p class="eslogan">Tu rincón de rock en Panajachel</p>
+            <div class="botones">
+                <a class="boton principal" href="#menu">Ver menú</a>
+                <a class="boton secundario" href="#como-llegar">Cómo llegar</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="cana"></div>
+
+    <section class="horario" aria-labelledby="t-horario">
+        <h2 id="t-horario">Horario</h2>
+        <p class="dias">Miércoles a domingo</p>
+        <p class="horas">8:00 p. m. a 1:00 a. m.</p>
+        <p class="cerrado">Lunes y martes cerrado</p>
+    </section>
+
+    <div class="cana"></div>
+
+    <section id="menu" aria-labelledby="t-menu">
+        <h2 id="t-menu">Menú</h2>
+        <nav class="chips" aria-label="Categorías del menú">
+            <a href="#cocteles" aria-current="true">Cócteles</a>
+            <a href="#menu">Cervezas</a>
+            <a href="#menu">Micheladas</a>
+            <a href="#menu">Combos</a>
+            <a href="#menu">Ofertas</a>
+            <a href="#menu">Directos</a>
+            <a href="#menu">Tequila</a>
+            <a href="#menu">Sin alcohol</a>
+            <a href="#menu">Comida</a>
+        </nav>
+
+        <p class="nota-maqueta">
+            <strong>Pendiente del dueño:</strong> la etiqueta «de la casa» y las descripciones están solo
+            para ver el diseño. Hay que confirmar qué tragos son de la casa y escribir su descripción (D7).
+        </p>
+
+        <h3 class="categoria" id="cocteles">Cócteles</h3>
+        <ul class="lista">
+            <li><span class="nombre">Cuba Libre con Botran 12 años</span><span class="precio">Q40</span></li>
+            <li><span class="nombre">Jägerbomb</span><span class="precio">Q40</span></li>
+            <li><span class="nombre">Mono Loçrio <span class="casa">De la casa</span></span><span class="precio">Q35</span><span class="desc">[descripción del dueño]</span></li>
+            <li><span class="nombre">Tóxica <span class="casa">De la casa</span></span><span class="precio">Q35</span><span class="desc">[descripción del dueño]</span></li>
+            <li><span class="nombre">Sky Blue Mary</span><span class="precio">Q35</span></li>
+            <li><span class="nombre">Cute Mango <span class="casa">De la casa</span></span><span class="precio">Q35</span><span class="desc">[descripción del dueño]</span></li>
+            <li><span class="nombre">Banana Gin Pink</span><span class="precio">Q35</span></li>
+            <li><span class="nombre">Polvo de Bruja <span class="casa">De la casa</span></span><span class="precio">Q35</span><span class="desc">[descripción del dueño]</span></li>
+            <li><span class="nombre">Mojito Sex</span><span class="precio">Q35</span></li>
+            <li><span class="nombre">Orgasmo</span><span class="precio">Q40</span></li>
+            <li><span class="nombre">Overol <span class="casa">De la casa</span></span><span class="precio">Q45</span><span class="desc">[descripción del dueño]</span></li>
+            <li><span class="nombre">Octavos Preparados</span><span class="precio">Q35</span></li>
+            <li><span class="nombre">Ron Botran 12 Años a las Rocas</span><span class="precio">Q40</span></li>
+            <li><span class="nombre">Cuba Libre con Flor de Caña 7 Años</span><span class="precio">Q35</span></li>
+            <li><span class="nombre">Quetzalteca Preparada</span><span class="precio">Q35</span></li>
+            <li><span class="nombre">Purple Gin</span><span class="precio">Q30</span></li>
+            <li><span class="nombre">XL Preparado</span><span class="precio">Q30</span></li>
+            <li><span class="nombre">Flor de Caña 7 Años a las Rocas</span><span class="precio">Q30</span></li>
+            <li><span class="nombre">Bloody Mary</span><span class="precio">Q30</span></li>
+            <li><span class="nombre">Vodka Naranja o Arándano</span><span class="precio">Q25</span></li>
+            <li><span class="nombre">Cuba Libre con Bacardí</span><span class="precio">Q25</span></li>
+        </ul>
+    </section>
+
+    <div class="cana"></div>
+
+    <section id="como-llegar" aria-labelledby="t-llegar" class="horario">
+        <h2 id="t-llegar">Cómo llegar</h2>
+        <p class="dias">Calle Santander, frente a la Escuela Central</p>
+        <p class="cerrado">Panajachel, Sololá, Guatemala</p>
+        <p><a class="boton secundario" href="https://www.google.com/maps?cid=2767159237768950942" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a></p>
+    </section>
+
+    <div class="cana"></div>
+
+    <section aria-labelledby="t-fuentes">
+        <h2 id="t-fuentes">Elige la letra de los títulos</h2>
+        <div class="fuentes">
+            <div class="fuente">
+                <p class="muestra f-a">Mono Loçrio</p>
+                <p class="muestra-2 f-a">Tu rincón de rock</p>
+                <p class="etiqueta">A · Permanent Marker (la del menú actual)</p>
+            </div>
+            <div class="fuente">
+                <p class="muestra f-b">Mono Loçrio</p>
+                <p class="muestra-2 f-b">Tu rincón de rock</p>
+                <p class="etiqueta">B · Knewave (brocha gruesa)</p>
+            </div>
+            <div class="fuente">
+                <p class="muestra f-c">Mono Loçrio</p>
+                <p class="muestra-2 f-c">Tu rincón de rock</p>
+                <p class="etiqueta">C · Sedgwick Ave Display (grafiti)</p>
+            </div>
+        </div>
+        <div class="paleta">
+            <div class="color"><span class="c-fondo"></span>Fondo</div>
+            <div class="color"><span class="c-amarillo"></span>Amarillo logo</div>
+            <div class="color"><span class="c-magenta"></span>Magenta</div>
+            <div class="color"><span class="c-verde"></span>Verde UV</div>
+            <div class="color"><span class="c-cian"></span>Cian</div>
+            <div class="color"><span class="c-cana"></span>Caña</div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="redes">
+        <a href="https://www.instagram.com/mono_locrio/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=100089814626063" target="_blank" rel="noopener noreferrer">Facebook</a>
+    </div>
+    Para consultas y reservas, escríbenos por mensaje directo.<br>
+    Mono Loçrio · Calle Santander, Panajachel
+</footer>
+
+</body>
+</html>
