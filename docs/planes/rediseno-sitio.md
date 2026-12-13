@@ -134,7 +134,8 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 - Hecho: fases 2 y 3 juntas (rama `fase-2-3-inicio`): `css/estilos.css`, fuentes propias en `fonts/`, nuevo
   inicio sin estilos en línea y CSP con `style-src 'self'; font-src 'self'`. Se unen porque una hoja de estilos
   sin página que la use no se puede revisar.
-- Siguiente paso: fase 4, menú en HTML estático con `css/estilos.css` (necesita la lista de tragos de la casa).
+- Siguiente paso: fase 4, menú en HTML estático con `css/estilos.css`. D7 ya está decidida; faltan las
+  descripciones de los tragos de la casa (el menú puede salir sin ellas y añadirlas después).
 
 ## Decisiones
 
@@ -164,6 +165,12 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 | 2026-12-13 | EXIF quitado de `20250122_203040.jpg` (tenía GPS, fecha y modelo del móvil) sin recomprimir; el resto de imágenes no tenía metadatos. El historial de git conserva la versión con EXIF | Documento de contexto del dueño | Dueño |
 | 2026-12-13 | Botón "Déjanos una reseña en Google" queda fuera hasta que el dueño saque el enlace desde su ficha | Solo el dueño tiene acceso a la ficha | Dueño |
 | 2026-12-13 | D7 parcial: "la mayor parte son tragos de la casa, salvo tequila, cuba libre, etc.". Lista exacta pendiente de confirmar (ver Pendientes) | Respuesta del dueño | Dueño |
+| 2026-12-13 | **D7:** tragos de la casa = Tóxica, Banana Gin Pink, Orgasmo, Purple Gin, Sky Blue Mary, Polvo de Bruja, Overol, Mono Loçrio, Cute Mango y Mojito Sex (versión de la casa del mojito). El resto de cócteles no son de la casa. Descripciones de una línea: siguen pendientes | Respuesta del dueño | Dueño |
+| 2026-12-13 | **D4:** sí hay versión en inglés (fase 6), generada de la misma lista de productos (ver Riesgos) | Respuesta del dueño | Dueño |
+| 2026-12-13 | **D5:** fotos pendientes; el dueño aún tiene que tomarlas | Respuesta del dueño | Dueño |
+| 2026-12-13 | `priceRange` = "Q10 - Q175" (del producto más barato, Mineral, Coca Cola y 7 UP, al combo más caro, Cubetazo Monte Carlo), tomado de `PRODUCTS` de `Menu.html` | El dueño confirma que el menú está actualizado | Dueño (dato) / Claude (rango completo) |
+| 2026-12-13 | Botón "Déjanos una reseña en Google" en "Cómo llegar", con `https://g.page/r/CZ60KGyq7GYmEBM/review`. El ID decodificado coincide con el CID de la ficha (2767159237768950942) | El dueño dio el enlace | Dueño |
+| 2026-12-13 | Kit de marca para redes fuera del repositorio, en `C:\Users\ADMIN\Documents\MonoLocrio-marca` (los PNG no son del sitio y engordarían el historial). Solo usa datos ya confirmados en el sitio | Pedido del dueño; carpeta según recomendación | Dueño |
 
 ## Hallazgos de la revisión del 2026-12-13
 
@@ -176,15 +183,9 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 
 ## Pendientes
 
-- Decisiones D3, D4 y D5.
-- D7: confirmar la lista de tragos de la casa. Propuesta: de la casa = Mono Loçrio, Tóxica, Sky Blue Mary,
-  Cute Mango, Banana Gin Pink, Polvo de Bruja, Overol, Purple Gin; no = Cuba Libre (las tres), Jägerbomb,
-  Bloody Mary, Ron Botran y Flor de Caña a las rocas, Vodka Naranja o Arándano; dudosos = Mojito Sex,
-  Orgasmo, Octavos Preparados, Quetzalteca Preparada, XL Preparado. Descripciones de una línea, del dueño.
+- D7: descripciones de una línea de los 10 tragos de la casa (del dueño).
+- Fotos nuevas (D5): el dueño las toma.
 - Archivo original del logo (vectorial o PNG grande con fondo transparente), si existe.
-- Fotos nuevas (D5).
-- `priceRange` del JSON-LD: el dueño da el trago más barato y el plato más caro; no se deduce del menú.
-- Enlace de reseñas de Google (desde la ficha, "Pedir reseñas").
 - Visto bueno del texto de "El lugar" (en el HTML desde el 2026-12-13, por pedido del dueño).
 - Enlace de TripAdvisor: `https://www.tripadvisor.com/Attraction_Review-g292008-d34871437`, elegido por el dueño.
   TripAdvisor responde 403 a todo cliente automático (curl, WebFetch y lychee), así que solo se puede
