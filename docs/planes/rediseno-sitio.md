@@ -1,0 +1,158 @@
+# Plan: rediseño del sitio con el concepto del local
+
+Rama: plan-rediseno
+
+## 1. Evaluación del sitio actual (2026-12-11)
+
+### Lo que funciona
+
+- Información útil arriba: el horario es lo primero en el inicio.
+- Buenos metadatos en el inicio: canonical, Open Graph, JSON-LD de bar, sitemap.
+- El menú tiene filtros por categoría y precios claros en quetzales.
+- `index.html` no usa JavaScript y tiene una CSP estricta.
+- Pesa poco: la portada ocupa 292 KB.
+
+### Problemas
+
+| # | Área | Problema | Impacto |
+|---|------|----------|---------|
+| P1 | Identidad | Las dos páginas parecen de negocios distintos: el inicio es negro con Arial y cajas grises; el menú es azul marino y dorado, con Permanent Marker y Nunito | No hay marca reconocible |
+| P2 | Concepto | Nada del sitio transmite el local: murales fluorescentes bajo luz negra, techo y barra de caña, luces de colores, rock | El sitio no vende la experiencia |
+| P3 | Marca | Aparecen "Mono Loçrio", "Mono Locrio" y "Mono Locrio Snack Bar"; no hay logo, solo un mono dibujado a mano en el menú | Confunde y resta confianza |
+| P4 | Primera pantalla (móvil) | La portada es una franja de 150 px y no hay botones de acción a la vista ("Ver menú", "Cómo llegar") | Se pierde a quien solo mira el inicio |
+| P5 | Menú | Los productos se dibujan con JavaScript: sin JS la página queda vacía y Google lo lee peor | SEO y robustez |
+| P6 | Menú | Los nombres largos se cortan con "…" en móvil (p. ej. "Cubetazo de 6 Cervezas Monte Carlo") | No se lee qué es |
+| P7 | Menú | Sin descripciones ni fotos: "Polvo de Bruja" o "Tóxica" no dicen qué llevan | No ayuda a pedir; desaprovecha los tragos de la casa |
+| P8 | Fotos | Solo hay una foto del local (la portada; `20250122_203040.jpg` es su original de 3,8 MB) | No hay con qué construir una galería |
+| P9 | Idioma | Solo español, en Panajachel, con mucho turismo extranjero | Se pierde a quien busca en inglés |
+| P10 | Técnica | Google Fonts desde fuera, sin favicon, sin `robots.txt`, sin página 404, sin imágenes WebP/AVIF | Rendimiento, privacidad, acabado |
+| P11 | Accesibilidad | Los filtros del menú no anuncian cuál está activo (`aria-pressed`) | Lectores de pantalla |
+| P12 | Contenido | La agenda era inventada (se quitó en el PR #4) | Lección: el sitio no debe mostrar nada que no confirme el dueño |
+
+## 2. Concepto propuesto: "Luz negra"
+
+Sale del local, no de una plantilla:
+
+- **Fondo:** casi negro con tinte violeta, como el local con las luces apagadas.
+- **Acentos neón:** magenta, verde UV y cian, los colores de los murales bajo luz negra. El amarillo
+  dorado del menú actual se mantiene como color de precios y botones, por continuidad.
+- **Textura cálida:** un toque de caña o madera (borde o fondo sutil) que recuerda el techo y la barra.
+- **Tipografía:** títulos con una fuente de cartel de rock, más una fuente de texto legible. Ambas se
+  sirven desde el propio sitio (licencia OFL) para mantener la CSP y no depender de Google.
+- **Efectos:** brillo neón sutil en títulos y botones, nada que parpadee; con
+  `prefers-reduced-motion` no hay ninguna animación.
+- **Tono:** cercano y rockero, en frases cortas. Sin promesas que el local no cumpla.
+
+Antes de tocar el sitio se aprueba una **maqueta** (fase 1) para ver el concepto sin riesgo.
+
+## 3. Decisiones del dueño
+
+| # | Decisión | Opciones | Recomendación |
+|---|----------|----------|---------------|
+| D1 | Nombre oficial | "Mono Loçrio" / "Mono Locrio" | **Mono Loçrio** en todo lo visible; "Mono Locrio" solo en metadatos, para que Google lo encuentre de las dos formas |
+| D2 | Eslogan y posicionamiento | a) "Bar de rock en Panajachel"; b) "Rock, tragos de la casa y noches en vivo"; c) otro | **a + una línea de apoyo**: "Rock todas las noches. Música en vivo algunas fechas: síguenos para enterarte." Es cierto y no compromete fechas |
+| D3 | Eventos en vivo | a) fechas en el sitio; b) solo enlace a Instagram | **b**: una fecha publicada y no actualizada vuelve a ser información falsa (P12) |
+| D4 | Idioma | Solo español / español + inglés | **Español + inglés**, si puedes revisar los textos en inglés |
+| D5 | Fotos | Tomar 6–8 fotos nuevas / seguir con la única que hay | **Fotos nuevas**: barra, 2–3 cócteles de la casa, un plato, un mural de cerca, la entrada desde la calle y, si hay, una noche en vivo. Con el móvil basta, de noche y sin flash |
+| D6 | Logo | Hay logo oficial / usar el letrero de la pared / solo tipografía | Si existe, usarlo vectorizado; si no, **logotipo solo tipográfico** por ahora |
+| D7 | Descripciones del menú | Sí, para los tragos de la casa / no | **Sí**, solo para los propios (Mono Locrio, Tóxica, Polvo de Bruja, Cute Mango, Overol…): una línea por trago, escrita por ti |
+
+## 4. Diseño de cada página
+
+### Inicio (`index.html`), pensado primero para móvil
+
+1. **Portada a pantalla completa:** foto del local con capa oscura, nombre, eslogan (D2) y dos botones:
+   "Ver menú" y "Cómo llegar".
+2. **Horario:** "Miércoles a domingo · 8 p. m. a 1 a. m." en grande, con lunes y martes cerrado.
+3. **El lugar:** tres rasgos con ícono (rock todas las noches · tragos de la casa · música en vivo
+   ocasional).
+4. **Galería:** 4–6 fotos (depende de D5).
+5. **Tragos de la casa:** 3–4 destacados con precio y un enlace al menú completo.
+6. **Ubicación:** dirección, botón a Google Maps y mapa. El mapa se muestra con una imagen fija y solo
+   carga Google al tocarlo, por rendimiento y privacidad.
+7. **Redes:** Instagram y Facebook, con "Escríbenos por mensaje para reservar".
+
+### Menú (`Menu.html`)
+
+- Mismo sistema visual que el inicio: comparten un solo `css/estilos.css`.
+- **Productos escritos en el HTML**, no generados con JS: funciona sin JS, Google lo lee y la CSP
+  estricta del inicio vale también aquí. Los precios siguen en un único lugar: la lista del HTML.
+- **Navegación por categorías con anclas** (chips que llevan a cada sección) en lugar de filtros con JS.
+- Los nombres largos pasan a dos líneas en lugar de cortarse; el precio queda alineado a la derecha.
+- Tragos de la casa con su descripción (D7) y una marca de "de la casa".
+- JSON-LD de tipo `Menu` para que Google pueda mostrar el menú.
+
+### Común
+
+- Favicon y logo (D6), `robots.txt`, página 404 con el mismo estilo.
+- Imágenes en AVIF/WebP con JPEG de respaldo y tamaños por pantalla (`<picture>`, `srcset`).
+- Si hay inglés (D4): `/en/` con las mismas páginas, `hreflang` y un selector de idioma.
+
+## 5. Fases (cada una es un PR; el sitio funciona en todo momento)
+
+| Fase | Contenido | Depende de |
+|------|-----------|------------|
+| 0 | Limpieza: borrar `20250122_203040.jpg` del repo (guardar el original fuera), `robots.txt`, favicon provisional, comentario viejo del menú, nombre unificado (D1) | D1 |
+| 1 | **Maqueta del concepto** (una página aparte, no publicada) con colores, tipografías, portada y una sección del menú, para aprobar | D2 |
+| 2 | Sistema visual: `css/estilos.css` con variables (colores, espacios, tipos), fuentes propias, CSP actualizada | Fase 1 aprobada |
+| 3 | Nuevo inicio | Fase 2 |
+| 4 | Nuevo menú en HTML estático, con anclas y descripciones | Fase 2, D7 |
+| 5 | Fotos y galería | D5 |
+| 6 | Versión en inglés | D4 |
+| 7 | Pulido: 404, JSON-LD del menú, mapa con carga al tocar, revisión de Lighthouse | — |
+
+Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y puede ir en paralelo.
+
+## 6. Criterios de aceptación
+
+1. CI en verde en cada PR (HTML válido, sin enlaces rotos, tests de hooks).
+2. Lighthouse en móvil ≥ 90 en Rendimiento, Accesibilidad, Buenas prácticas y SEO, en las dos páginas.
+3. La primera carga del inicio pesa menos de 500 KB.
+4. Legible y sin cortes a 360 px y a 1280 px; los nombres del menú no se truncan.
+5. Contraste AA (4,5:1) en todo el texto, incluido el neón sobre fondo oscuro.
+6. Sin JavaScript ni recursos de otros dominios, salvo el mapa al tocarlo; la CSP lo refleja.
+7. Ningún dato visible que el dueño no haya confirmado (precios, horario, eventos, descripciones).
+8. El horario sigue sincronizado en sus cuatro sitios (ver `.claude/CLAUDE.md`).
+
+## 7. Riesgos
+
+- **Información inventada** (ya pasó con la agenda): todo texto nuevo lo da o lo aprueba el dueño
+  antes del PR.
+- **El neón puede cansar o ilegibilizar:** se usa solo en acentos; el texto largo va en tonos claros
+  neutros.
+- **Inglés sin mantenimiento:** si un precio cambia en español y no en inglés, uno de los dos miente.
+  Si se hace la fase 6, el menú en inglés tiene que salir de la misma lista de productos (por ejemplo,
+  con un script que genere las dos páginas, revisado en el CI).
+- **Fotos de baja calidad** estropean el diseño más que no tenerlas: si no llegan, se rediseña con la
+  portada actual y las texturas.
+
+## Estado
+
+- Hecho: evaluación y plan; D1 y D2 decididas; parte de la fase 0 (nombre unificado, acentos,
+  comentario viejo del menú, foto original fuera de la publicación, `og:image` completo en el menú).
+- Siguiente paso: terminar la fase 0 (`robots.txt`, favicon) y la maqueta de la fase 1.
+
+## Decisiones
+
+| Fecha | Decisión | Motivo | Quién |
+|-------|----------|--------|-------|
+| 2026-12-11 | "Música en vivo" se mantiene: es cierta, aunque ocasional | Respuesta del dueño | Dueño |
+| 2026-12-13 | D1: "Mono Loçrio" en todo lo visible (también el cóctel); "Mono Locrio" solo en metadatos | Aprobada la recomendación | Dueño |
+| 2026-12-13 | D2: eslogan "Tu rincón de rock en Panajachel"; se aplica en la maqueta (fase 1) y el nuevo inicio, no antes. `title` y `description` siguen con "bar de rock en Panajachel" por SEO | Respuesta del dueño | Dueño |
+| 2026-12-13 | `20250122_203040.jpg` se queda en el repo hasta que haya foto nueva, pero se excluye de la publicación en `_config.yml` | El dueño cambiará la foto más adelante | Dueño |
+| 2026-12-13 | Acentos del menú corregidos: Tóxica, Jägerbomb, José Cuervo, Bacardí | Aprobado por el dueño | Dueño |
+
+## Hallazgos de la revisión del 2026-12-13
+
+- El menú solo enlaza al inicio desde el pie y no muestra horario ni dirección → cabecera común con
+  "Menú" y "Cómo llegar" en la fase 2/3; en el menú, enlace al horario en lugar de repetirlo (el horario
+  ya vive en cuatro sitios).
+- `Menu.html` no tiene CSP y los filtros fijan `top:70px` aunque la cabecera cambie de alto → se
+  resuelve con el menú estático (fase 4).
+- "Snack Bar" en la cabecera del menú, a 0,68 rem: ilegible en móvil.
+
+## Pendientes
+
+- Decisiones D3–D7.
+- Fase 0 restante: `robots.txt` y favicon provisional.
+- Fotos nuevas (D5).

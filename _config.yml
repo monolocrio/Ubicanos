@@ -7,3 +7,5 @@ exclude:
   - CLAUDE.md
   - AGENTS.md
   - README.md
+  # Original de img/portada.jpg; se queda en el repo hasta que haya foto nueva (plan rediseno-sitio).
+  - 20250122_203040.jpg
