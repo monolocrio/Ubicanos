@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: npx --yes html-validate@11.28.0 index.html Menu.html en/index.html en/Menu.html
+      - run: npx --yes html-validate@11.28.0 index.html Menu.html en/index.html en/Menu.html 404.html
       # Los precios viven en datos/menu.json: Menu.html y en/Menu.html tienen que estar regenerados.
       - run: php herramientas/generar-menu.php --comprobar
 
@@ -40,7 +40,7 @@ jobs:
             --max-retries 3
             --accept '200..=299,403,429,999'
             --remap '^https://monolocrio\.github\.io/Ubicanos/(.*)$ file://${{ github.workspace }}/$1'
-            index.html Menu.html en/index.html en/Menu.html
+            index.html Menu.html en/index.html en/Menu.html 404.html
 
   hooks:
     name: Tests de hooks

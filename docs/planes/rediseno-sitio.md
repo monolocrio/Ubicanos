@@ -1,6 +1,6 @@
 # Plan: rediseño del sitio con el concepto del local
 
-Rama: plan-rediseno
+Rama: fase-7-pulido
 
 ## 1. Evaluación del sitio actual (2026-12-11)
 
@@ -135,8 +135,13 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
   inicio sin estilos en línea y CSP con `style-src 'self'; font-src 'self'`. Se unen porque una hoja de estilos
   sin página que la use no se puede revisar. Fusionadas en `main` (PR #9 y #10).
 - Fase 4 fusionada (PR #12 y #13).
-- En curso: fase 6 (rama `fase-6-ingles`, sale de `main`): `en/index.html` y `en/Menu.html`; el generador
-  escribe los dos menús. La 5 espera las fotos.
+- Fase 6 fusionada (PR #14): `en/index.html` y `en/Menu.html`; el generador escribe los dos menús.
+- Fase 7 (rama `fase-7-pulido`, sale de `main`), en PR: `404.html` bilingüe; mapa dentro de un
+  `<details>`; enlace de idioma con `title` en vez de `aria-label` (Lighthouse avisaba de que el nombre
+  accesible "English" no contiene el texto visible "EN"). Lighthouse móvil en local, antes → después:
+  inicio 676 KB y 17 peticiones externas → 222 KB y 0; las cuatro páginas con 100 en las cuatro
+  categorías. Avisos que quedan y no se tocan: compresión y caché (los pone GitHub Pages) y logo de la
+  cabecera mayor de lo que se muestra (unos 15 KB). La 5 espera las fotos.
 - Antes, fase 4 (rama `fase-4-menu`, sale de `fase-2-3-inicio`): menú sin JavaScript generado desde
   `datos/menu.json`, chips con anclas, marca "De la casa", JSON-LD `Menu` y CSP como la del inicio.
   Las descripciones de los tragos de la casa se añaden en `datos/menu.json` cuando lleguen.
@@ -185,6 +190,10 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 | 2026-12-13 | "Preparado" = el licor (octavo de Quetzalteca o XL) con una bebida que combina con su sabor → en inglés "Mixed Octavos", "Mixed Quetzalteca", "Mixed XL". "Levanta Muertos" es una expresión guatemalteca: nombre propio, sin traducir. Cimarrona y Mollejitas siguen en español | Explicación del dueño | Dueño (significado) / Claude (traducción) |
 | 2026-12-13 | **Sustituye a la fila de "El lugar":** la sección pasa a "Acerca de nosotros" ("About us") con el texto del dueño (origen del proyecto, rock, escenario abierto a nuevas bandas). La versión inglesa la traduce Claude y se revisa en el PR #14 | Texto del dueño | Dueño |
 | 2026-12-13 | Textos en inglés de la fase 6 aprobados (PR #14) | Visto bueno del dueño | Dueño |
+| 2026-12-13 | Fase 7, mapa: el iframe va dentro de un `<details>` cerrado ("Ver mapa" / "Show map"); sin JavaScript, el navegador no lo descarga hasta abrirlo. CSP sin cambios | Aprobada la recomendación | Dueño |
+| 2026-12-13 | Fase 7, 404: una sola `404.html` bilingüe (GitHub Pages solo usa la de la raíz del proyecto), con URLs absolutas porque se sirve en cualquier ruta. Texto: "Esta página no existe" / "This page doesn't exist"; "Puede que el enlace esté mal escrito o que la página ya no esté." / "The link may be mistyped or the page may have moved."; botones "Ir al inicio", "Ver menú" / "Home", "Menu". `noindex` y fuera de `sitemap.xml` | Aprobada la propuesta | Dueño |
+| 2026-12-13 | Protección de `main`: la configura el dueño en la web (exigir PR y los tres checks, sin aprobaciones) | Sin `gh` en el equipo | Dueño |
+| 2026-12-13 | Ramas ya fusionadas borradas en local y en GitHub (comprobado antes que su contenido estaba en `main`) | Aprobada la recomendación | Dueño |
 
 ## Hallazgos de la revisión del 2026-12-13
 
@@ -196,6 +205,11 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 - "Snack Bar" en la cabecera del menú, a 0,68 rem: ilegible en móvil.
 
 ## Pendientes
+
+Del dueño, fuera del repositorio:
+
+- Proteger `main` en GitHub (Settings → Rules): exigir PR y los checks "Validar HTML", "Enlaces rotos"
+  y "Tests de hooks", sin aprobaciones obligatorias.
 
 En espera del dueño (no se vuelven a preguntar; él avisa):
 

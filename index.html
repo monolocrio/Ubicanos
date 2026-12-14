@@ -86,7 +86,7 @@
     <nav aria-label="Principal">
         <a href="Menu.html">Menú</a>
         <a href="#como-llegar">Cómo llegar</a>
-        <a href="en/" hreflang="en" lang="en" aria-label="English">EN</a>
+        <a href="en/" hreflang="en" lang="en" title="English">EN</a>
     </nav>
     <!-- Ninguna red es principal: el cliente elige su canal (decisión del dueño). -->
     <nav class="cabecera-redes" aria-label="Redes">
@@ -185,7 +185,11 @@
                 <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-estrella"/></svg>Déjanos una reseña en Google
             </a>
         </div>
-        <iframe class="mapa" title="Mapa de Mono Loçrio en Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d371.9120492031944!2d-91.15819263178656!3d14.741872975855673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85894b6850c9c819%3A0x2666ecaa6c28b49e!2sMono%20Lo%C3%A7rio!5e0!3m2!1ses-419!2sgt!4v1743043100372!5m2!1ses-419!2sgt" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <!-- Cerrado, el navegador no descarga el mapa (unos 450 KB de Google): solo se carga al abrirlo, sin JavaScript. -->
+        <details class="desplegable-mapa">
+            <summary class="boton secundario"><svg class="icono" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-mapa"/></svg>Ver mapa</summary>
+            <iframe class="mapa" title="Mapa de Mono Loçrio en Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d371.9120492031944!2d-91.15819263178656!3d14.741872975855673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85894b6850c9c819%3A0x2666ecaa6c28b49e!2sMono%20Lo%C3%A7rio!5e0!3m2!1ses-419!2sgt!4v1743043100372!5m2!1ses-419!2sgt" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </details>
     </section>
 </main>
 
