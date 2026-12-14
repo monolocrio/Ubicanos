@@ -85,16 +85,24 @@ img { max-width: 100%; height: auto; }
 .oculto { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* ---------- Portada ---------- */
+/* Móvil: la foto es apaisada y la pantalla vertical; en lugar de estirarla (pixelada, y con la cara
+   del mono bajo el logo) ocupa la parte de arriba y el texto va abajo, sobre el degradado. */
 .portada {
     min-height: calc(100svh - var(--alto-cabecera));
-    display: grid; place-items: center; text-align: center;
+    display: grid; place-items: end center; text-align: center;
     padding: 48px 20px;
     background:
-        linear-gradient(rgba(11, 11, 13, 0.55), rgba(11, 11, 13, 0.92)),
-        url('../img/portada-800.webp') center / cover;
+        linear-gradient(rgba(11, 11, 13, 0.1), rgba(11, 11, 13, 0.3) 40%, var(--fondo) 75%),
+        url('../img/portada-800.webp') center top / auto 75% no-repeat,
+        var(--fondo);
+    background:
+        linear-gradient(rgba(11, 11, 13, 0.1), rgba(11, 11, 13, 0.3) 40%, var(--fondo) 75%),
+        image-set(url('../img/portada-800.webp') 1x, url('../img/portada-1600.webp') 2x) center top / auto 75% no-repeat,
+        var(--fondo);
 }
 @media (min-width: 801px) {
     .portada {
+        place-items: center;
         background:
             linear-gradient(rgba(11, 11, 13, 0.55), rgba(11, 11, 13, 0.92)),
             url('../img/portada-1600.webp') center / cover;
