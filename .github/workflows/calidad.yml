@@ -33,10 +33,13 @@ jobs:
           fail: true
           # Instagram y Facebook rechazan a los robots (403/429/999) aunque el enlace sea válido:
           # se aceptan esos códigos en lugar de excluirlos, para seguir detectando un 404.
+          # Las URLs absolutas del propio sitio (canonical, hreflang, og:*) se comprueban contra los
+          # archivos del PR y no contra producción: una página nueva no existe ahí hasta fusionar.
           args: >-
             --no-progress
             --max-retries 3
             --accept '200..=299,403,429,999'
+            --remap '^https://monolocrio\.github\.io/Ubicanos/(.*)$ file://${{ github.workspace }}/$1'
             index.html Menu.html en/index.html en/Menu.html
 
   hooks:
