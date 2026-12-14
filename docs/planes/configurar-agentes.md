@@ -48,5 +48,8 @@ Fuera: contenido del sitio (limpieza en PR aparte), skills, subagentes, continui
 
 ## Pendientes
 
-- Versión de la extensión de Claude Code en el equipo 2 (mínima 2.1.332).
-- Ajustes de ámbito de usuario en cada equipo (los aplica el dueño; ver ADR).
+- Equipo 2: versión de la extensión de Claude Code (mínima 2.1.332) y ajustes de ámbito de usuario del
+  ADR.
+- Hecho, equipo 1 (2026-12-13): extensión 2.1.346; `disableAllHooks: false`, `disableWorkflows: true` y
+  `disableBypassPermissionsMode: "disable"` añadidos a `~/.claude/settings.json` (los `deny` de `.env`
+  ya estaban); el proyecto no tiene `settings.local.json`.
