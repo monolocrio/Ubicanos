@@ -184,6 +184,7 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 | 2026-12-13 | Fase 6, detalles: selector "EN"/"ES" como último enlace de la cabecera (cabe a 360 px; en inglés el enlace es "Directions" por ancho); `hreflang` es/en/x-default (x-default = español) en las cuatro páginas; `og:locale:alternate`; mismo `@id` del bar en el JSON-LD de las dos versiones; el mapa incrustado no cambia. `descripcion_en` es obligatoria si un producto tiene `descripcion`, para que el inglés no se quede atrás en silencio. Productos de nombre dudoso (Octavos Preparados, XL Preparado, Quetzalteca Preparada, Cimarrona, Levanta Muertos, Mollejitas) quedan en español hasta que el dueño diga | Valores por defecto; no inventar traducciones | Claude |
 | 2026-12-13 | "Preparado" = el licor (octavo de Quetzalteca o XL) con una bebida que combina con su sabor → en inglés "Mixed Octavos", "Mixed Quetzalteca", "Mixed XL". "Levanta Muertos" es una expresión guatemalteca: nombre propio, sin traducir. Cimarrona y Mollejitas siguen en español | Explicación del dueño | Dueño (significado) / Claude (traducción) |
 | 2026-12-13 | **Sustituye a la fila de "El lugar":** la sección pasa a "Acerca de nosotros" ("About us") con el texto del dueño (origen del proyecto, rock, escenario abierto a nuevas bandas). La versión inglesa la traduce Claude y se revisa en el PR #14 | Texto del dueño | Dueño |
+| 2026-12-13 | Textos en inglés de la fase 6 aprobados (PR #14) | Visto bueno del dueño | Dueño |
 
 ## Hallazgos de la revisión del 2026-12-13
 
@@ -201,12 +202,12 @@ En espera del dueño (no se vuelven a preguntar; él avisa):
 - D7: descripciones de una línea de los 10 tragos de la casa.
 - Fotos nuevas (D5).
 
-Abiertos:
-
-- Archivo original del logo (vectorial o PNG grande con fondo transparente), si existe.
-- Facebook: cambiar el enlace a facebook.com/monolocrio cuando exista ese usuario.
-
 Cerrados:
 
+- Facebook: la página funciona desde hace años con `profile.php?id=100089814626063`, que es la URL
+  que usa el sitio. El nombre de usuario corto es opcional; no se vuelve a plantear salvo que el dueño
+  lo cree.
+- Archivo original del logo: no hay vectorial ni versión con fondo transparente. Lo más grande es
+  `recursos/logo.jpg` (1536×556) del kit de marca, de donde ya salen `img/logo-*.webp`. Se queda así.
 - Enlace de TripAdvisor (`https://www.tripadvisor.com/Attraction_Review-g292008-d34871437`): comprobado
   por el dueño en el navegador. TripAdvisor responde 403 a los clientes automáticos.
