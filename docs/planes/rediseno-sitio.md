@@ -134,9 +134,10 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 - Hecho: fases 2 y 3 juntas (rama `fase-2-3-inicio`): `css/estilos.css`, fuentes propias en `fonts/`, nuevo
   inicio sin estilos en línea y CSP con `style-src 'self'; font-src 'self'`. Se unen porque una hoja de estilos
   sin página que la use no se puede revisar. Fusionadas en `main` (PR #9 y #10).
-- Siguiente: fase 6 (inglés), en una rama que sale de `main` cuando la fase 4 esté fusionada. La 5 espera
-  las fotos.
-- En revisión: fase 4 (rama `fase-4-menu`, sale de `fase-2-3-inicio`): menú sin JavaScript generado desde
+- Fase 4 fusionada (PR #12 y #13).
+- En curso: fase 6 (rama `fase-6-ingles`, sale de `main`): `en/index.html` y `en/Menu.html`; el generador
+  escribe los dos menús. La 5 espera las fotos.
+- Antes, fase 4 (rama `fase-4-menu`, sale de `fase-2-3-inicio`): menú sin JavaScript generado desde
   `datos/menu.json`, chips con anclas, marca "De la casa", JSON-LD `Menu` y CSP como la del inicio.
   Las descripciones de los tragos de la casa se añaden en `datos/menu.json` cuando lleguen.
 
@@ -180,6 +181,10 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 | 2026-12-13 | Fase 6: inicio y menú en `/en/`, con `hreflang` y selector de idioma en las dos páginas. El horario pasa a vivir también en la versión inglesa (se actualizan las invariantes de `.claude/CLAUDE.md`) | Aprobada la recomendación | Dueño |
 | 2026-12-13 | Fase 6: nombres propios de productos (cócteles, marcas) sin traducir; se traducen categorías y platos genéricos con un campo opcional `nombre_en` en `datos/menu.json`, y sin él se usa el nombre en español | Aprobada la recomendación | Dueño |
 | 2026-12-13 | Fase 6: Claude traduce los textos ya aprobados en español, sin añadir datos; el dueño da el visto bueno en el PR antes de fusionar | Aprobada la recomendación | Dueño |
+| 2026-12-13 | Fase 6, detalles: selector "EN"/"ES" como último enlace de la cabecera (cabe a 360 px; en inglés el enlace es "Directions" por ancho); `hreflang` es/en/x-default (x-default = español) en las cuatro páginas; `og:locale:alternate`; mismo `@id` del bar en el JSON-LD de las dos versiones; el mapa incrustado no cambia. `descripcion_en` es obligatoria si un producto tiene `descripcion`, para que el inglés no se quede atrás en silencio. Productos de nombre dudoso (Octavos Preparados, XL Preparado, Quetzalteca Preparada, Cimarrona, Levanta Muertos, Mollejitas) quedan en español hasta que el dueño diga | Valores por defecto; no inventar traducciones | Claude |
+| 2026-12-13 | "Preparado" = el licor (octavo de Quetzalteca o XL) con una bebida que combina con su sabor → en inglés "Mixed Octavos", "Mixed Quetzalteca", "Mixed XL". "Levanta Muertos" es una expresión guatemalteca: nombre propio, sin traducir. Cimarrona y Mollejitas siguen en español | Explicación del dueño | Dueño (significado) / Claude (traducción) |
+| 2026-12-13 | **Sustituye a la fila de "El lugar":** la sección pasa a "Acerca de nosotros" ("About us") con el texto del dueño (origen del proyecto, rock, escenario abierto a nuevas bandas). La versión inglesa la traduce Claude y se revisa en el PR #14 | Texto del dueño | Dueño |
+| 2026-12-13 | Textos en inglés de la fase 6 aprobados (PR #14) | Visto bueno del dueño | Dueño |
 
 ## Hallazgos de la revisión del 2026-12-13
 
@@ -192,11 +197,17 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 
 ## Pendientes
 
-- D7: descripciones de una línea de los 10 tragos de la casa (del dueño).
-- Fotos nuevas (D5): el dueño las toma.
-- Archivo original del logo (vectorial o PNG grande con fondo transparente), si existe.
-- Visto bueno del texto de "El lugar" (en el HTML desde el 2026-12-13, por pedido del dueño).
-- Enlace de TripAdvisor: `https://www.tripadvisor.com/Attraction_Review-g292008-d34871437`, elegido por el dueño.
-  TripAdvisor responde 403 a todo cliente automático (curl, WebFetch y lychee), así que solo se puede
-  comprobar en un navegador.
-- Facebook: cambiar el enlace a facebook.com/monolocrio cuando exista ese usuario.
+En espera del dueño (no se vuelven a preguntar; él avisa):
+
+- D7: descripciones de una línea de los 10 tragos de la casa.
+- Fotos nuevas (D5).
+
+Cerrados:
+
+- Facebook: la página funciona desde hace años con `profile.php?id=100089814626063`, que es la URL
+  que usa el sitio. El nombre de usuario corto es opcional; no se vuelve a plantear salvo que el dueño
+  lo cree.
+- Archivo original del logo: no hay vectorial ni versión con fondo transparente. Lo más grande es
+  `recursos/logo.jpg` (1536×556) del kit de marca, de donde ya salen `img/logo-*.webp`. Se queda así.
+- Enlace de TripAdvisor (`https://www.tripadvisor.com/Attraction_Review-g292008-d34871437`): comprobado
+  por el dueño en el navegador. TripAdvisor responde 403 a los clientes automáticos.

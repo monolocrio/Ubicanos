@@ -1,9 +1,9 @@
 {
   "categorias": [
     {
-      "id": "cocteles", "nombre": "Cócteles",
+      "id": "cocteles", "nombre": "Cócteles", "nombre_en": "Cocktails",
       "productos": [
-        {"nombre":"Cuba Libre con Botran 12 años","precio":40},
+        {"nombre":"Cuba Libre con Botran 12 años","nombre_en":"Cuba Libre with Botran 12-Year","precio":40},
         {"nombre":"Jägerbomb","precio":40},
         {"nombre":"Mono Loçrio","precio":35,"casa":true},
         {"nombre":"Tóxica","precio":35,"casa":true},
@@ -14,20 +14,20 @@
         {"nombre":"Mojito Sex","precio":35,"casa":true},
         {"nombre":"Orgasmo","precio":40,"casa":true},
         {"nombre":"Overol","precio":45,"casa":true},
-        {"nombre":"Octavos Preparados","precio":35},
-        {"nombre":"Ron Botran 12 Años a las Rocas","precio":40},
-        {"nombre":"Cuba Libre con Flor de Caña 7 Años","precio":35},
-        {"nombre":"Quetzalteca Preparada","precio":35},
+        {"nombre":"Octavos Preparados","nombre_en":"Mixed Octavos","precio":35},
+        {"nombre":"Ron Botran 12 Años a las Rocas","nombre_en":"Botran 12-Year Rum on the Rocks","precio":40},
+        {"nombre":"Cuba Libre con Flor de Caña 7 Años","nombre_en":"Cuba Libre with Flor de Caña 7-Year","precio":35},
+        {"nombre":"Quetzalteca Preparada","nombre_en":"Mixed Quetzalteca","precio":35},
         {"nombre":"Purple Gin","precio":30,"casa":true},
-        {"nombre":"XL Preparado","precio":30},
-        {"nombre":"Flor de Caña 7 Años a las Rocas","precio":30},
+        {"nombre":"XL Preparado","nombre_en":"Mixed XL","precio":30},
+        {"nombre":"Flor de Caña 7 Años a las Rocas","nombre_en":"Flor de Caña 7-Year on the Rocks","precio":30},
         {"nombre":"Bloody Mary","precio":30},
-        {"nombre":"Vodka Naranja o Arándano","precio":25},
-        {"nombre":"Cuba Libre con Bacardí","precio":25}
+        {"nombre":"Vodka Naranja o Arándano","nombre_en":"Vodka with Orange or Cranberry","precio":25},
+        {"nombre":"Cuba Libre con Bacardí","nombre_en":"Cuba Libre with Bacardí","precio":25}
       ]
     },
     {
-      "id": "cervezas", "nombre": "Cervezas",
+      "id": "cervezas", "nombre": "Cervezas", "nombre_en": "Beers",
       "productos": [
         {"nombre":"Monte Carlo","precio":35},
         {"nombre":"Cabro","precio":25},
@@ -35,57 +35,57 @@
       ]
     },
     {
-      "id": "micheladas", "nombre": "Micheladas",
+      "id": "micheladas", "nombre": "Micheladas", "nombre_en": "Micheladas",
       "productos": [
         {"nombre":"Michelada Monte Carlo","precio":50},
-        {"nombre":"Michelada Gallo o Cabro","precio":40}
+        {"nombre":"Michelada Gallo o Cabro","nombre_en":"Michelada Gallo or Cabro","precio":40}
       ]
     },
     {
-      "id": "combos", "nombre": "Combos",
+      "id": "combos", "nombre": "Combos", "nombre_en": "Combos",
       "productos": [
-        {"nombre":"Cubetazo de 6 Cervezas Gallo o Cabro","precio":130},
-        {"nombre":"XL Botella + 3 Gaseosas","precio":160},
-        {"nombre":"Cubetazo de 6 Cervezas Monte Carlo","precio":175}
+        {"nombre":"Cubetazo de 6 Cervezas Gallo o Cabro","nombre_en":"Bucket of 6 Gallo or Cabro Beers","precio":130},
+        {"nombre":"XL Botella + 3 Gaseosas","nombre_en":"XL Bottle + 3 Sodas","precio":160},
+        {"nombre":"Cubetazo de 6 Cervezas Monte Carlo","nombre_en":"Bucket of 6 Monte Carlo Beers","precio":175}
       ]
     },
     {
-      "id": "ofertas", "nombre": "Ofertas",
+      "id": "ofertas", "nombre": "Ofertas", "nombre_en": "Deals",
       "productos": [
-        {"nombre":"2 Cubas Libres con Bacardí","precio":40},
-        {"nombre":"Promo 2 Mojito Sex","precio":60}
+        {"nombre":"2 Cubas Libres con Bacardí","nombre_en":"2 Cuba Libres with Bacardí","precio":40},
+        {"nombre":"Promo 2 Mojito Sex","nombre_en":"2 Mojito Sex Deal","precio":60}
       ]
     },
     {
-      "id": "directos", "nombre": "Directos",
+      "id": "directos", "nombre": "Directos", "nombre_en": "Straight Up",
       "productos": [
         {"nombre":"Smirnoff","precio":20}
       ]
     },
     {
-      "id": "tequila", "nombre": "Tequila",
+      "id": "tequila", "nombre": "Tequila", "nombre_en": "Tequila",
       "productos": [
-        {"nombre":"Shot de Tequila Rancho Escondido 2oz","precio":15},
-        {"nombre":"Shot de Tequila José Cuervo 2oz","precio":25}
+        {"nombre":"Shot de Tequila Rancho Escondido 2oz","nombre_en":"Rancho Escondido Tequila Shot 2oz","precio":15},
+        {"nombre":"Shot de Tequila José Cuervo 2oz","nombre_en":"José Cuervo Tequila Shot 2oz","precio":25}
       ]
     },
     {
-      "id": "sin-alcohol", "nombre": "Sin Alcohol",
+      "id": "sin-alcohol", "nombre": "Sin Alcohol", "nombre_en": "Non-Alcoholic",
       "productos": [
-        {"nombre":"Mineral","precio":10},
+        {"nombre":"Mineral","nombre_en":"Mineral Water","precio":10},
         {"nombre":"Coca Cola","precio":10},
         {"nombre":"7 UP","precio":10},
-        {"nombre":"Agua Tónica","precio":15},
+        {"nombre":"Agua Tónica","nombre_en":"Tonic Water","precio":15},
         {"nombre":"Cimarrona","precio":25},
         {"nombre":"Levanta Muertos","precio":35}
       ]
     },
     {
-      "id": "comida", "nombre": "Comida",
+      "id": "comida", "nombre": "Comida", "nombre_en": "Food",
       "productos": [
         {"nombre":"Mollejitas","precio":55},
-        {"nombre":"Papas","precio":60},
-        {"nombre":"Papas con Alitas","precio":90}
+        {"nombre":"Papas","nombre_en":"Fries","precio":60},
+        {"nombre":"Papas con Alitas","nombre_en":"Fries with Wings","precio":90}
       ]
     }
   ]
