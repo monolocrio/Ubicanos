@@ -77,7 +77,7 @@
         {"nombre":"7 UP","precio":10},
         {"nombre":"Agua Tónica","nombre_en":"Tonic Water","precio":15},
         {"nombre":"Cimarrona","precio":25},
-        {"nombre":"Levanta Muertos","precio":35}
+        {"nombre":"Levanta Muertos","precio":35,"casa":true}
       ]
     },
     {
