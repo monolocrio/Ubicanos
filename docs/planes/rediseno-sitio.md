@@ -1,6 +1,6 @@
 # Plan: rediseño del sitio con el concepto del local
 
-Rama: fase-7-pulido
+Rama: plan-fase-7-cerrada
 
 ## 1. Evaluación del sitio actual (2026-12-11)
 
@@ -136,7 +136,8 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
   sin página que la use no se puede revisar. Fusionadas en `main` (PR #9 y #10).
 - Fase 4 fusionada (PR #12 y #13).
 - Fase 6 fusionada (PR #14): `en/index.html` y `en/Menu.html`; el generador escribe los dos menús.
-- Fase 7 (rama `fase-7-pulido`, sale de `main`), en PR: `404.html` bilingüe; mapa dentro de un
+- Fase 7 fusionada y publicada (PR #15). Comprobado en producción: `/no-existe` y `/en/a/b` devuelven
+  la 404 con estilo; el mapa se despliega y se ve (dueño, en el navegador). Contenido: `404.html` bilingüe; mapa dentro de un
   `<details>`; enlace de idioma con `title` en vez de `aria-label` (Lighthouse avisaba de que el nombre
   accesible "English" no contiene el texto visible "EN"). Lighthouse móvil en local, antes → después:
   inicio 676 KB y 17 peticiones externas → 222 KB y 0; las cuatro páginas con 100 en las cuatro
@@ -206,11 +207,6 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 
 ## Pendientes
 
-Del dueño, fuera del repositorio:
-
-- Proteger `main` en GitHub (Settings → Rules): exigir PR y los checks "Validar HTML", "Enlaces rotos"
-  y "Tests de hooks", sin aprobaciones obligatorias.
-
 En espera del dueño (no se vuelven a preguntar; él avisa):
 
 - D7: descripciones de una línea de los 10 tragos de la casa.
@@ -225,3 +221,6 @@ Cerrados:
   `recursos/logo.jpg` (1536×556) del kit de marca, de donde ya salen `img/logo-*.webp`. Se queda así.
 - Enlace de TripAdvisor (`https://www.tripadvisor.com/Attraction_Review-g292008-d34871437`): comprobado
   por el dueño en el navegador. TripAdvisor responde 403 a los clientes automáticos.
+- Protección de `main` (2026-12-14): ruleset con PR obligatorio sin aprobaciones, los checks "Validar
+  HTML", "Enlaces rotos" y "Tests de hooks", sin force push y sin borrado. Comprobado con la API pública
+  (`/repos/monolocrio/Ubicanos/rules/branches/main`).
