@@ -134,9 +134,10 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 - Hecho: fases 2 y 3 juntas (rama `fase-2-3-inicio`): `css/estilos.css`, fuentes propias en `fonts/`, nuevo
   inicio sin estilos en línea y CSP con `style-src 'self'; font-src 'self'`. Se unen porque una hoja de estilos
   sin página que la use no se puede revisar. Fusionadas en `main` (PR #9 y #10).
-- Siguiente: fase 6 (inglés), en una rama que sale de `main` cuando la fase 4 esté fusionada. La 5 espera
-  las fotos.
-- En revisión: fase 4 (rama `fase-4-menu`, sale de `fase-2-3-inicio`): menú sin JavaScript generado desde
+- Fase 4 fusionada (PR #12 y #13).
+- En curso: fase 6 (rama `fase-6-ingles`, sale de `main`): `en/index.html` y `en/Menu.html`; el generador
+  escribe los dos menús. La 5 espera las fotos.
+- Antes, fase 4 (rama `fase-4-menu`, sale de `fase-2-3-inicio`): menú sin JavaScript generado desde
   `datos/menu.json`, chips con anclas, marca "De la casa", JSON-LD `Menu` y CSP como la del inicio.
   Las descripciones de los tragos de la casa se añaden en `datos/menu.json` cuando lleguen.
 
@@ -180,6 +181,7 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 | 2026-12-13 | Fase 6: inicio y menú en `/en/`, con `hreflang` y selector de idioma en las dos páginas. El horario pasa a vivir también en la versión inglesa (se actualizan las invariantes de `.claude/CLAUDE.md`) | Aprobada la recomendación | Dueño |
 | 2026-12-13 | Fase 6: nombres propios de productos (cócteles, marcas) sin traducir; se traducen categorías y platos genéricos con un campo opcional `nombre_en` en `datos/menu.json`, y sin él se usa el nombre en español | Aprobada la recomendación | Dueño |
 | 2026-12-13 | Fase 6: Claude traduce los textos ya aprobados en español, sin añadir datos; el dueño da el visto bueno en el PR antes de fusionar | Aprobada la recomendación | Dueño |
+| 2026-12-13 | Fase 6, detalles: selector "EN"/"ES" como último enlace de la cabecera (cabe a 360 px; en inglés el enlace es "Directions" por ancho); `hreflang` es/en/x-default (x-default = español) en las cuatro páginas; `og:locale:alternate`; mismo `@id` del bar en el JSON-LD de las dos versiones; el mapa incrustado no cambia. `descripcion_en` es obligatoria si un producto tiene `descripcion`, para que el inglés no se quede atrás en silencio. Productos de nombre dudoso (Octavos Preparados, XL Preparado, Quetzalteca Preparada, Cimarrona, Levanta Muertos, Mollejitas) quedan en español hasta que el dueño diga | Valores por defecto; no inventar traducciones | Claude |
 
 ## Hallazgos de la revisión del 2026-12-13
 

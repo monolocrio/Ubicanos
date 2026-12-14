@@ -19,9 +19,9 @@ decide qué se publica). Hooks en PHP 8.3 (Laragon).
 
 ```
 php -S localhost:8000                                   # servidor local, desde la raíz
-npx --yes html-validate@11.28.0 index.html Menu.html    # validar HTML
+npx --yes html-validate@11.28.0 index.html Menu.html en/index.html en/Menu.html   # validar HTML
 php tests/Hooks/guardia-comandos-test.php               # tests del hook
-php herramientas/generar-menu.php                       # regenerar Menu.html tras cambiar datos/menu.json
+php herramientas/generar-menu.php                       # regenerar los dos menús tras cambiar datos/menu.json
 ```
 
 Enlaces rotos: solo en el CI (`lycheeverse/lychee-action`).
@@ -30,15 +30,18 @@ Enlaces rotos: solo en el CI (`lycheeverse/lychee-action`).
 
 - Los **datos visibles** (precios, productos, horario, agenda, dirección, redes) solo cambian cuando
   el dueño lo pide; nunca se inventan ni se "corrigen" por cuenta propia.
-- **El horario vive en cuatro sitios** de `index.html` y cambian juntos: texto visible, `meta
-  description`, `og:description` y `openingHoursSpecification` del JSON-LD.
-- **Los productos y categorías** viven solo en `datos/menu.json`. La lista de `Menu.html` (y su
-  JSON-LD) se genera con `herramientas/generar-menu.php`: no se edita a mano entre los marcadores
-  `<!-- menu:...:inicio/fin -->`. El CI falla si `Menu.html` no está regenerado.
+- **El horario vive en ocho sitios**, cuatro en `index.html` y cuatro en `en/index.html`, y cambian
+  juntos: texto visible, `meta description`, `og:description` y `openingHoursSpecification` del JSON-LD.
+- **Dos idiomas:** cada página en español tiene su par en `en/` (mismas secciones, `hreflang` en las
+  dos). Un texto visible que cambia en una cambia en la otra; el inglés lo aprueba el dueño.
+- **Los productos y categorías** viven solo en `datos/menu.json` (`nombre_en`/`descripcion_en` para el
+  inglés). La lista de `Menu.html` y `en/Menu.html` (y su JSON-LD) se genera con
+  `herramientas/generar-menu.php`: no se edita a mano entre los marcadores `<!-- menu:...:inicio/fin -->`.
+  El CI falla si no están regenerados.
 - **URLs absolutas** con la base `https://monolocrio.github.io/Ubicanos/` en `canonical`, `og:*`,
   JSON-LD y `sitemap.xml`. Una página nueva entra en `sitemap.xml`; `lastmod` se actualiza al cambiar
   el contenido.
-- **CSP de `index.html`**: `script-src 'none'`. No se añade JavaScript ni recursos de otros dominios
+- **CSP de todas las páginas**: `script-src 'none'`. No se añade JavaScript ni recursos de otros dominios
   sin actualizar la CSP en el mismo cambio.
 - **Solo se publica el sitio.** `docs/`, `tests/`, `CLAUDE.md`, `AGENTS.md` y `README.md` quedan
   fuera por `_config.yml` (lo que empieza por punto, como `.claude/`, ya lo excluye Jekyll); un archivo nuevo que no sea del sitio se añade a `exclude`.
