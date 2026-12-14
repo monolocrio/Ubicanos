@@ -182,6 +182,7 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 | 2026-12-13 | Fase 6: nombres propios de productos (cócteles, marcas) sin traducir; se traducen categorías y platos genéricos con un campo opcional `nombre_en` en `datos/menu.json`, y sin él se usa el nombre en español | Aprobada la recomendación | Dueño |
 | 2026-12-13 | Fase 6: Claude traduce los textos ya aprobados en español, sin añadir datos; el dueño da el visto bueno en el PR antes de fusionar | Aprobada la recomendación | Dueño |
 | 2026-12-13 | Fase 6, detalles: selector "EN"/"ES" como último enlace de la cabecera (cabe a 360 px; en inglés el enlace es "Directions" por ancho); `hreflang` es/en/x-default (x-default = español) en las cuatro páginas; `og:locale:alternate`; mismo `@id` del bar en el JSON-LD de las dos versiones; el mapa incrustado no cambia. `descripcion_en` es obligatoria si un producto tiene `descripcion`, para que el inglés no se quede atrás en silencio. Productos de nombre dudoso (Octavos Preparados, XL Preparado, Quetzalteca Preparada, Cimarrona, Levanta Muertos, Mollejitas) quedan en español hasta que el dueño diga | Valores por defecto; no inventar traducciones | Claude |
+| 2026-12-13 | "Preparado" = el licor (octavo de Quetzalteca o XL) con una bebida que combina con su sabor → en inglés "Mixed Octavos", "Mixed Quetzalteca", "Mixed XL". "Levanta Muertos" es una expresión guatemalteca: nombre propio, sin traducir. Cimarrona y Mollejitas siguen en español | Explicación del dueño | Dueño (significado) / Claude (traducción) |
 
 ## Hallazgos de la revisión del 2026-12-13
 
@@ -194,11 +195,18 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 
 ## Pendientes
 
-- D7: descripciones de una línea de los 10 tragos de la casa (del dueño).
-- Fotos nuevas (D5): el dueño las toma.
+En espera del dueño (no se vuelven a preguntar; él avisa):
+
+- D7: descripciones de una línea de los 10 tragos de la casa.
+- Fotos nuevas (D5).
+
+Abiertos:
+
 - Archivo original del logo (vectorial o PNG grande con fondo transparente), si existe.
 - Visto bueno del texto de "El lugar" (en el HTML desde el 2026-12-13, por pedido del dueño).
-- Enlace de TripAdvisor: `https://www.tripadvisor.com/Attraction_Review-g292008-d34871437`, elegido por el dueño.
-  TripAdvisor responde 403 a todo cliente automático (curl, WebFetch y lychee), así que solo se puede
-  comprobar en un navegador.
 - Facebook: cambiar el enlace a facebook.com/monolocrio cuando exista ese usuario.
+
+Cerrados:
+
+- Enlace de TripAdvisor (`https://www.tripadvisor.com/Attraction_Review-g292008-d34871437`): comprobado
+  por el dueño en el navegador. TripAdvisor responde 403 a los clientes automáticos.
