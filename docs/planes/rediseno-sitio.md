@@ -1,6 +1,6 @@
 # Plan: rediseño del sitio con el concepto del local
 
-Rama: levanta-muertos-y-plan
+Rama: fase-5-fotos
 
 ## 1. Evaluación del sitio actual (2026-12-11)
 
@@ -191,6 +191,8 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 | 2026-12-13 | "Preparado" = el licor (octavo de Quetzalteca o XL) con una bebida que combina con su sabor → en inglés "Mixed Octavos", "Mixed Quetzalteca", "Mixed XL". "Levanta Muertos" es una expresión guatemalteca: nombre propio, sin traducir. Cimarrona y Mollejitas siguen en español | Explicación del dueño | Dueño (significado) / Claude (traducción) |
 | 2026-12-13 | **Sustituye a la fila de "El lugar":** la sección pasa a "Acerca de nosotros" ("About us") con el texto del dueño (origen del proyecto, rock, escenario abierto a nuevas bandas). La versión inglesa la traduce Claude y se revisa en el PR #14 | Texto del dueño | Dueño |
 | 2026-12-13 | Textos en inglés de la fase 6 aprobados (PR #14) | Visto bueno del dueño | Dueño |
+| 2026-12-14 | Fase 5: 7 fotos del dueño (13-12-2026). Galería tras "Acerca de nosotros" con 6 (barra, gato y botella, pasillo, mural del mono, mesas con gorila, gorila de cerca); fuera la otra de la barra, casi igual. Portada y `og:image` pasan al mural del mono. Sin crédito al muralista por ahora (la firma no se pudo confirmar) | Aprobada la recomendación | Dueño |
+| 2026-12-14 | Fotos convertidas a WebP con GD (sin EXIF: las originales llevaban GPS); los originales no entran al repo. Se borra `20250122_203040.jpg` porque la portada ya no sale de ella | Aprobada la recomendación | Dueño |
 | 2026-12-14 | Levanta Muertos también es de la casa (marca "De la casa" / "House special"; sigue en "Sin Alcohol", sin cambiar de categoría) | Pedido del dueño | Dueño |
 | 2026-12-13 | Fase 7, mapa: el iframe va dentro de un `<details>` cerrado ("Ver mapa" / "Show map"); sin JavaScript, el navegador no lo descarga hasta abrirlo. CSP sin cambios | Aprobada la recomendación | Dueño |
 | 2026-12-13 | Fase 7, 404: una sola `404.html` bilingüe (GitHub Pages solo usa la de la raíz del proyecto), con URLs absolutas porque se sirve en cualquier ruta. Texto: "Esta página no existe" / "This page doesn't exist"; "Puede que el enlace esté mal escrito o que la página ya no esté." / "The link may be mistyped or the page may have moved."; botones "Ir al inicio", "Ver menú" / "Home", "Menu". `noindex` y fuera de `sitemap.xml` | Aprobada la propuesta | Dueño |
@@ -211,7 +213,6 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 En espera del dueño (no se vuelven a preguntar; él avisa):
 
 - D7: descripciones de una línea de los 11 tragos de la casa.
-- Fotos nuevas (D5).
 
 Cerrados:
 

@@ -175,6 +175,15 @@ h2 {
 .texto { max-width: 38em; margin: 0 auto; font-size: 1.05rem; }
 .texto p { margin: 0 0 12px; }
 
+/* Galería en columnas: cada foto conserva su proporción (hay una vertical) sin recortes ni JavaScript. */
+.galeria { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 10px; }
+.galeria li { break-inside: avoid; margin-bottom: 10px; }
+.galeria img { display: block; width: 100%; border-radius: 12px; border: 1px solid var(--borde); }
+@media (min-width: 701px) {
+    .galeria { columns: 3; column-gap: 14px; }
+    .galeria li { margin-bottom: 14px; }
+}
+
 .desplegable-mapa { margin-top: 12px; }
 .desplegable-mapa summary { cursor: pointer; list-style: none; }
 .desplegable-mapa summary::-webkit-details-marker { display: none; }
