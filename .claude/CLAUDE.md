@@ -19,7 +19,7 @@ decide qué se publica). Hooks en PHP 8.3 (Laragon).
 
 ```
 php -S localhost:8000                                   # servidor local, desde la raíz
-npx --yes html-validate@11.28.0 index.html Menu.html en/index.html en/Menu.html   # validar HTML
+npx --yes html-validate@11.28.0 index.html Menu.html en/index.html en/Menu.html 404.html   # validar HTML
 php tests/Hooks/guardia-comandos-test.php               # tests del hook
 php herramientas/generar-menu.php                       # regenerar los dos menús tras cambiar datos/menu.json
 ```
@@ -39,8 +39,8 @@ Enlaces rotos: solo en el CI (`lycheeverse/lychee-action`).
   `herramientas/generar-menu.php`: no se edita a mano entre los marcadores `<!-- menu:...:inicio/fin -->`.
   El CI falla si no están regenerados.
 - **URLs absolutas** con la base `https://monolocrio.github.io/Ubicanos/` en `canonical`, `og:*`,
-  JSON-LD y `sitemap.xml`. Una página nueva entra en `sitemap.xml`; `lastmod` se actualiza al cambiar
-  el contenido.
+  JSON-LD y `sitemap.xml`. Una página nueva entra en `sitemap.xml` (salvo `404.html`, con `noindex` y
+  solo URLs absolutas); `lastmod` se actualiza al cambiar el contenido.
 - **CSP de todas las páginas**: `script-src 'none'`. No se añade JavaScript ni recursos de otros dominios
   sin actualizar la CSP en el mismo cambio.
 - **Solo se publica el sitio.** `docs/`, `tests/`, `CLAUDE.md`, `AGENTS.md` y `README.md` quedan

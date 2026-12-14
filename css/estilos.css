@@ -175,6 +175,10 @@ h2 {
 .texto { max-width: 38em; margin: 0 auto; font-size: 1.05rem; }
 .texto p { margin: 0 0 12px; }
 
+.desplegable-mapa { margin-top: 12px; }
+.desplegable-mapa summary { cursor: pointer; list-style: none; }
+.desplegable-mapa summary::-webkit-details-marker { display: none; }
+.desplegable-mapa summary:focus-visible { outline: 2px solid var(--cian); outline-offset: 3px; }
 .mapa {
     display: block;
     width: 100%;
@@ -245,6 +249,20 @@ h2 {
     vertical-align: 2px;
 }
 .descripcion { grid-column: 1 / -1; margin: 4px 0 0; color: var(--tenue); font-size: 0.95rem; }
+
+/* ---------- 404 (404.html, bilingüe) ---------- */
+.no-encontrada { padding-top: 32px; text-align: center; }
+.no-encontrada .logo { width: min(320px, 80vw); mix-blend-mode: screen; }
+/* El h1 (español) y el h2 (inglés) dicen lo mismo: se ven iguales. */
+.no-encontrada h1 {
+    font-family: var(--titulo);
+    font-weight: 400;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    color: var(--amarillo);
+    text-shadow: var(--brillo);
+    margin: 0 0 12px;
+}
+.no-encontrada h2 { margin-bottom: 12px; }
 
 /* ---------- Pie ---------- */
 .pie {

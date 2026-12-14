@@ -25,10 +25,8 @@ Fuera: contenido del sitio (limpieza en PR aparte), skills, subagentes, continui
   `guardia-comandos` con 62 casos de test (incluida una mutación que los hace fallar), CI, Dependabot,
   plantilla de PR, ADR. `tests/` añadido a `exclude` de `_config.yml`. Verificado en local: tests del
   hook, html-validate, JSON, YAML y `php -l`.
-- En curso: commit y PR.
-- Siguiente paso: abrir el PR y comprobar que los tres jobs del CI pasan en GitHub (lychee no se probó
-  en local); después, abrir una sesión nueva para que cargue `.claude/settings.json` y probar el hook en
-  vivo (escenarios abajo).
+- Hecho: fusionado en `main`; los tres jobs del CI corren en cada PR.
+- La protección de rama de `main` pasa al plan `rediseno-sitio` (la configura el dueño en la web).
 
 ## Escenarios para probar en una sesión nueva
 
@@ -52,4 +50,3 @@ Fuera: contenido del sitio (limpieza en PR aparte), skills, subagentes, continui
 
 - Versión de la extensión de Claude Code en el equipo 2 (mínima 2.1.332).
 - Ajustes de ámbito de usuario en cada equipo (los aplica el dueño; ver ADR).
-- Protección de rama de `main` en GitHub y, con el CI en marcha, checks obligatorios.
