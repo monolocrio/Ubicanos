@@ -142,7 +142,9 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
   accesible "English" no contiene el texto visible "EN"). Lighthouse móvil en local, antes → después:
   inicio 676 KB y 17 peticiones externas → 222 KB y 0; las cuatro páginas con 100 en las cuatro
   categorías. Avisos que quedan y no se tocan: compresión y caché (los pone GitHub Pages) y logo de la
-  cabecera mayor de lo que se muestra (unos 15 KB). La 5 espera las fotos.
+  cabecera mayor de lo que se muestra (unos 15 KB).
+- Fase 5 fusionada y publicada (PR #17): galería con las fotos del local, portada y `og:image` nuevas.
+  Rediseño completo (fases 0–7).
 - Antes, fase 4 (rama `fase-4-menu`, sale de `fase-2-3-inicio`): menú sin JavaScript generado desde
   `datos/menu.json`, chips con anclas, marca "De la casa", JSON-LD `Menu` y CSP como la del inicio.
   Las descripciones de los tragos de la casa se añaden en `datos/menu.json` cuando lleguen.
@@ -198,6 +200,8 @@ Las fases 0 y 1 se pueden hacer ya. La 5 depende solo de que lleguen las fotos y
 | 2026-12-13 | Fase 7, 404: una sola `404.html` bilingüe (GitHub Pages solo usa la de la raíz del proyecto), con URLs absolutas porque se sirve en cualquier ruta. Texto: "Esta página no existe" / "This page doesn't exist"; "Puede que el enlace esté mal escrito o que la página ya no esté." / "The link may be mistyped or the page may have moved."; botones "Ir al inicio", "Ver menú" / "Home", "Menu". `noindex` y fuera de `sitemap.xml` | Aprobada la propuesta | Dueño |
 | 2026-12-13 | Protección de `main`: la configura el dueño en la web (exigir PR y los tres checks, sin aprobaciones) | Sin `gh` en el equipo | Dueño |
 | 2026-12-13 | Ramas ya fusionadas borradas en local y en GitHub (comprobado antes que su contenido estaba en `main`) | Aprobada la recomendación | Dueño |
+| 2026-12-14 | Galería sin carrusel (cuadrícula estática); no se vuelve a proponer | Solo fue una propuesta; el dueño la descartó | Dueño |
+| 2026-12-13 | Facebook pasa a `https://www.facebook.com/monolocrio/` (nombre de usuario nuevo) en las cuatro páginas: cabecera, botón de redes y `sameAs` del JSON-LD. `docs/maqueta/` no se toca (histórica, no se publica) | Pedido del dueño | Dueño |
 
 ## Hallazgos de la revisión del 2026-12-13
 
@@ -216,9 +220,8 @@ En espera del dueño (no se vuelven a preguntar; él avisa):
 
 Cerrados:
 
-- Facebook: la página funciona desde hace años con `profile.php?id=100089814626063`, que es la URL
-  que usa el sitio. El nombre de usuario corto es opcional; no se vuelve a plantear salvo que el dueño
-  lo cree.
+- Facebook: el dueño creó el nombre de usuario; el sitio usa `https://www.facebook.com/monolocrio/`
+  (antes `profile.php?id=100089814626063`).
 - Archivo original del logo: no hay vectorial ni versión con fondo transparente. Lo más grande es
   `recursos/logo.jpg` (1536×556) del kit de marca, de donde ya salen `img/logo-*.webp`. Se queda así.
 - Enlace de TripAdvisor (`https://www.tripadvisor.com/Attraction_Review-g292008-d34871437`): comprobado
