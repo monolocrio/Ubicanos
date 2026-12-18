@@ -117,7 +117,7 @@
     <div class="portada">
         <div>
             <h1>
-                <img src="../img/logo-560.webp" srcset="../img/logo-560.webp 560w, ../img/logo-1120.webp 1120w" sizes="(max-width: 608px) 92vw, 560px" alt="Mono Loçrio" width="560" height="203">
+                <img src="../img/logo-560.webp" srcset="../img/logo-560.webp 560w, ../img/logo-1120.webp 1120w" sizes="(max-width: 608px) 92vw, (max-width: 800px) 560px, 360px" alt="Mono Loçrio" width="560" height="203">
                 <span class="eslogan">Your rock corner in Panajachel</span>
             </h1>
             <p class="subtitulo">House drinks, good food and live music</p>
@@ -130,12 +130,37 @@
 
     <div class="cana"></div>
 
-    <section class="seccion" aria-labelledby="t-horario">
-        <h2 id="t-horario">Opening hours</h2>
-        <p class="destacado">Wednesday to Sunday</p>
-        <p class="dato-grande">8:00 p.m. to 1:00 a.m.</p>
-        <p class="tenue">Closed Monday and Tuesday</p>
-    </section>
+    <div class="seccion tarjetas">
+        <section class="tarjeta" aria-labelledby="t-horario">
+            <h2 id="t-horario">Opening hours</h2>
+            <!-- Repite el texto de abajo en forma visual: los lectores de pantalla leen solo el texto. -->
+            <ul class="semana" aria-hidden="true">
+                <li>Mon</li><li>Tue</li><li class="abierto">Wed</li><li class="abierto">Thu</li><li class="abierto">Fri</li><li class="abierto">Sat</li><li class="abierto">Sun</li>
+            </ul>
+            <p class="destacado">Wednesday to Sunday</p>
+            <p class="dato-grande">8:00 p.m. to 1:00 a.m.</p>
+            <p class="tenue">Closed Monday and Tuesday</p>
+        </section>
+
+        <section class="tarjeta acento-magenta" id="como-llegar" aria-labelledby="t-llegar">
+            <h2 id="t-llegar">Getting here</h2>
+            <p class="destacado">Calle Santander, across from the Escuela Central</p>
+            <p class="tenue">Panajachel, Sololá, Guatemala</p>
+            <div class="botones">
+                <a class="boton secundario" href="https://www.google.com/maps?cid=2767159237768950942" target="_blank" rel="noopener noreferrer">
+                    <svg class="icono" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-mapa"/></svg>Open in Google Maps
+                </a>
+                <a class="boton secundario" href="https://g.page/r/CZ60KGyq7GYmEBM/review" target="_blank" rel="noopener noreferrer">
+                    <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-estrella"/></svg>Leave us a Google review
+                </a>
+            </div>
+            <!-- Cerrado, el navegador no descarga el mapa (unos 450 KB de Google): solo se carga al abrirlo, sin JavaScript. -->
+            <details class="desplegable-mapa">
+                <summary class="boton secundario"><svg class="icono" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-mapa"/></svg>Show map</summary>
+                <iframe class="mapa" title="Map of Mono Loçrio on Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d371.9120492031944!2d-91.15819263178656!3d14.741872975855673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85894b6850c9c819%3A0x2666ecaa6c28b49e!2sMono%20Lo%C3%A7rio!5e0!3m2!1ses-419!2sgt!4v1743043100372!5m2!1ses-419!2sgt" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </details>
+        </section>
+    </div>
 
     <div class="cana"></div>
 
@@ -164,10 +189,13 @@
 
     <section class="seccion" aria-labelledby="t-lugar">
         <h2 id="t-lugar">About us</h2>
-        <div class="texto">
-            <p>Mono Loçrio started as a small project with a simple idea: to create a friendly place to get together and have a good time with friends.</p>
-            <p>Today it is a bar where rock rules. Come here to enjoy good music, house drinks, cold beers and food to share, with no rush and in good company.</p>
-            <p>Some nights there is live music, and our stage is open to new bands.</p>
+        <div class="acerca">
+            <div class="texto">
+                <p>Mono Loçrio started as a small project with a simple idea: to create a friendly place to get together and have a good time with friends.</p>
+                <p>Today it is a bar where rock rules. Come here to enjoy good music, house drinks, cold beers and food to share, with no rush and in good company.</p>
+                <p>Some nights there is live music, and our stage is open to new bands.</p>
+            </div>
+            <img src="../img/galeria-barra-600.webp" srcset="../img/galeria-barra-600.webp 600w, ../img/galeria-barra-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 430px" width="600" height="450" alt="The bar counter, with wooden stools, a neon sign and a wall mural" loading="lazy" decoding="async">
         </div>
     </section>
 
@@ -176,34 +204,12 @@
     <section class="seccion" aria-labelledby="t-galeria">
         <h2 id="t-galeria">Gallery</h2>
         <ul class="galeria">
-            <li><img src="../img/galeria-barra-600.webp" srcset="../img/galeria-barra-600.webp 600w, ../img/galeria-barra-1200.webp 1200w" sizes="(max-width: 700px) 50vw, 310px" width="600" height="450" alt="The bar counter, with wooden stools, a neon sign and a wall mural" loading="lazy" decoding="async"></li>
+            <li><img src="../img/galeria-gorila-600.webp" srcset="../img/galeria-gorila-600.webp 600w, ../img/galeria-gorila-1200.webp 1200w" sizes="(max-width: 700px) 50vw, 310px" width="600" height="800" alt="Mural of a gorilla wearing glasses and headphones" loading="lazy" decoding="async"></li>
             <li><img src="../img/galeria-gato-600.webp" srcset="../img/galeria-gato-600.webp 600w, ../img/galeria-gato-1200.webp 1200w" sizes="(max-width: 700px) 50vw, 310px" width="600" height="450" alt="Mural of a black cat with red glasses next to a painted bottle" loading="lazy" decoding="async"></li>
-            <li><img src="../img/galeria-gorila-600.webp" srcset="../img/galeria-gorila-600.webp 600w, ../img/galeria-gorila-1200.webp 1200w" sizes="(max-width: 700px) 50vw, 310px" width="600" height="800" alt="Mural of a gorilla wearing glasses and headphones" loading="lazy" decoding="async"></li>
             <li><img src="../img/galeria-pasillo-600.webp" srcset="../img/galeria-pasillo-600.webp 600w, ../img/galeria-pasillo-1200.webp 1200w" sizes="(max-width: 700px) 50vw, 310px" width="600" height="450" alt="Hallway with wooden tables, a staircase and colored lights" loading="lazy" decoding="async"></li>
             <li><img src="../img/galeria-mural-mono-600.webp" srcset="../img/galeria-mural-mono-600.webp 600w, ../img/galeria-mural-mono-1200.webp 1200w" sizes="(max-width: 700px) 50vw, 310px" width="600" height="450" alt="Mural of a monkey wearing glasses with the Mono Loçrio name" loading="lazy" decoding="async"></li>
             <li><img src="../img/galeria-mesas-600.webp" srcset="../img/galeria-mesas-600.webp 600w, ../img/galeria-mesas-1200.webp 1200w" sizes="(max-width: 700px) 50vw, 310px" width="600" height="450" alt="Tables next to a mural of a gorilla wearing glasses" loading="lazy" decoding="async"></li>
         </ul>
-    </section>
-
-    <div class="cana"></div>
-
-    <section class="seccion" id="como-llegar" aria-labelledby="t-llegar">
-        <h2 id="t-llegar">Getting here</h2>
-        <p class="destacado">Calle Santander, across from the Escuela Central</p>
-        <p class="tenue">Panajachel, Sololá, Guatemala</p>
-        <div class="botones">
-            <a class="boton secundario" href="https://www.google.com/maps?cid=2767159237768950942" target="_blank" rel="noopener noreferrer">
-                <svg class="icono" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-mapa"/></svg>Open in Google Maps
-            </a>
-            <a class="boton secundario" href="https://g.page/r/CZ60KGyq7GYmEBM/review" target="_blank" rel="noopener noreferrer">
-                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-estrella"/></svg>Leave us a Google review
-            </a>
-        </div>
-        <!-- Cerrado, el navegador no descarga el mapa (unos 450 KB de Google): solo se carga al abrirlo, sin JavaScript. -->
-        <details class="desplegable-mapa">
-            <summary class="boton secundario"><svg class="icono" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-mapa"/></svg>Show map</summary>
-            <iframe class="mapa" title="Map of Mono Loçrio on Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d371.9120492031944!2d-91.15819263178656!3d14.741872975855673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85894b6850c9c819%3A0x2666ecaa6c28b49e!2sMono%20Lo%C3%A7rio!5e0!3m2!1ses-419!2sgt!4v1743043100372!5m2!1ses-419!2sgt" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </details>
     </section>
 </main>
 

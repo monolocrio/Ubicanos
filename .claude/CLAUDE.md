@@ -30,8 +30,9 @@ Enlaces rotos: solo en el CI (`lycheeverse/lychee-action`).
 
 - Los **datos visibles** (precios, productos, horario, agenda, dirección, redes) solo cambian cuando
   el dueño lo pide; nunca se inventan ni se "corrigen" por cuenta propia.
-- **El horario vive en ocho sitios**, cuatro en `index.html` y cuatro en `en/index.html`, y cambian
-  juntos: texto visible, `meta description`, `og:description` y `openingHoursSpecification` del JSON-LD.
+- **El horario vive en diez sitios**, cinco en `index.html` y cinco en `en/index.html`, y cambian
+  juntos: texto visible, franja de la semana (`.semana`, días con clase `abierto`), `meta description`,
+  `og:description` y `openingHoursSpecification` del JSON-LD.
 - **Dos idiomas:** cada página en español tiene su par en `en/` (mismas secciones, `hreflang` en las
   dos). Un texto visible que cambia en una cambia en la otra; el inglés lo aprueba el dueño.
 - **Los productos y categorías** viven solo en `datos/menu.json` (`nombre_en`/`descripcion_en` para el

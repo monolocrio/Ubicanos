@@ -36,8 +36,13 @@
     --alto-cabecera: 56px;
 }
 
+/* Fundido entre páginas del sitio (inicio ↔ menú) sin JavaScript; el navegador que no lo soporta lo ignora. */
+@view-transition { navigation: auto; }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--alto-cabecera); }
+h1, h2, .eslogan { text-wrap: balance; }
+p { text-wrap: pretty; }
 body {
     margin: 0;
     background: var(--fondo);
@@ -66,11 +71,15 @@ img { max-width: 100%; height: auto; }
     background: rgba(11, 11, 13, 0.92);
     border-bottom: 1px solid var(--borde);
 }
+@supports (backdrop-filter: blur(1px)) {
+    .cabecera { background: rgba(11, 11, 13, 0.72); backdrop-filter: blur(14px) saturate(1.4); }
+}
 /* El logo trae fondo negro: "screen" lo funde con el fondo sin recortarlo. */
 .cabecera img { height: 40px; width: auto; display: block; mix-blend-mode: screen; }
 .cabecera nav { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 0.95rem; }
-.cabecera nav a { text-decoration: none; padding: 8px 0; }
+.cabecera nav a { text-decoration: none; padding: 8px 0; transition: color 0.15s; }
 .cabecera nav a:hover { color: var(--amarillo); }
+.cabecera-redes a:hover { color: var(--amarillo); }
 .cabecera > nav:first-of-type { margin-left: auto; }
 .cabecera-redes { gap: 6px; }
 .cabecera-redes a { font-size: 1.25rem; line-height: 1; padding: 8px 6px; color: var(--cian); }
@@ -100,13 +109,24 @@ img { max-width: 100%; height: auto; }
         image-set(url('../img/portada-800.webp') 1x, url('../img/portada-1600.webp') 2x) center top / auto 75% no-repeat,
         var(--fondo);
 }
+/* Escritorio: la foto (4:3) a toda altura y pegada a la derecha, para que la cara del mono quede libre;
+   el texto va a la izquierda, sobre un degradado que se funde con el fondo. */
 @media (min-width: 801px) {
     .portada {
-        place-items: center;
+        /* Donde empieza la foto: alto de la portada × 4/3 desde la derecha. El degradado es opaco hasta
+           ahí para que no se vea el borde de la imagen. */
+        --inicio-foto: max(0px, calc(100% - (100svh - var(--alto-cabecera)) * 4 / 3));
+        place-items: center start;
+        text-align: left;
+        padding: 48px max(40px, calc((100vw - 1200px) / 2));
         background:
-            linear-gradient(rgba(11, 11, 13, 0.55), rgba(11, 11, 13, 0.92)),
-            url('../img/portada-1600.webp') center / cover;
+            linear-gradient(90deg, var(--fondo) var(--inicio-foto), rgba(11, 11, 13, 0.85) calc(var(--inicio-foto) + 12%), rgba(11, 11, 13, 0.25) calc(var(--inicio-foto) + 45%), rgba(11, 11, 13, 0.05) 100%),
+            linear-gradient(transparent 75%, var(--fondo)),
+            url('../img/portada-1600.webp') right center / auto 100% no-repeat,
+            var(--fondo);
     }
+    .portada > div { max-width: 520px; }
+    .portada .botones { justify-content: flex-start; }
 }
 /* h1 = logo (alt "Mono Loçrio") + eslogan en texto real, para buscadores y lectores de pantalla. */
 .portada h1 {
@@ -122,12 +142,14 @@ img { max-width: 100%; height: auto; }
     color: var(--amarillo);
     text-shadow: var(--brillo);
 }
-@media (min-width: 900px) {
-    .portada h1 { flex-direction: row; gap: 28px; text-align: left; }
-    .portada h1 img { width: 440px; }
-    .eslogan { max-width: 11em; }
+/* El logo solo existe en JPG reescalado: más pequeño en escritorio para que no se note lo blando. */
+@media (min-width: 801px) {
+    .portada h1 { gap: 16px; align-items: flex-start; }
+    .portada h1 img { width: 360px; }
+    .eslogan { font-size: clamp(2rem, 3.2vw, 2.8rem); }
 }
 .subtitulo { color: var(--texto); margin: 0 0 28px; font-weight: 700; }
+@media (min-width: 801px) { .subtitulo { font-size: 1.15rem; } }
 
 /* ---------- Botones ---------- */
 .botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
@@ -141,13 +163,18 @@ img { max-width: 100%; height: auto; }
     text-decoration: none;
     border: 2px solid var(--amarillo);
     text-align: center;
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 @media (max-width: 420px) {
     .boton { padding: 12px 18px; }
 }
 .boton.principal { background: var(--amarillo); color: var(--fondo); box-shadow: var(--brillo); }
 .boton.secundario { color: var(--amarillo); }
-.boton:hover { transform: translateY(-1px); }
+.boton:hover { transform: translateY(-2px); }
+.boton.principal:hover { box-shadow: 0 0 10px rgba(255, 214, 10, 0.7), 0 0 28px rgba(255, 214, 10, 0.35); }
+.boton.secundario:hover { background-color: rgba(255, 214, 10, 0.1); }
+.boton:active { transform: translateY(0) scale(0.98); }
+.boton:focus-visible { outline: 2px solid var(--cian); outline-offset: 3px; }
 
 /* ---------- Secciones ---------- */
 .cana {
@@ -161,7 +188,6 @@ h2 {
     font-weight: 400;
     font-size: clamp(1.6rem, 5vw, 2.2rem);
     color: var(--amarillo);
-    text-shadow: var(--brillo);
     margin: 0 0 20px;
 }
 .destacado { font-size: clamp(1.2rem, 4.5vw, 1.8rem); font-weight: 800; margin: 0; }
@@ -169,19 +195,69 @@ h2 {
 .tenue { color: var(--tenue); margin: 0; }
 .seccion .botones { margin-top: 20px; }
 
-/* Cuatro redes del mismo tamaño: rejilla de 2 columnas, 1 en móvil. */
+/* Horario y Cómo llegar: tarjetas apiladas en móvil, lado a lado en escritorio. */
+.tarjetas { display: grid; gap: 16px; }
+@media (min-width: 760px) { .tarjetas { grid-template-columns: 1fr 1fr; gap: 20px; } }
+.tarjeta {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 28px 20px;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-top: 3px solid var(--cian);
+    border-radius: 20px;
+}
+.tarjeta.acento-magenta { border-top-color: var(--magenta); }
+.tarjeta .destacado { font-size: clamp(1.15rem, 4vw, 1.5rem); }
+.tarjeta .dato-grande { font-size: clamp(1.5rem, 5.5vw, 2rem); }
+.tarjeta .botones { flex-direction: column; align-items: stretch; }
+.tarjeta .desplegable-mapa summary { display: flex; }
+.tarjeta .mapa { height: 280px; margin-top: 16px; }
+
+/* Franja de la semana: repite el texto del horario en forma visual (aria-hidden en el HTML). */
+.semana {
+    list-style: none; margin: 0 auto 18px; padding: 0;
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
+    width: 100%; max-width: 340px;
+}
+.semana li {
+    padding: 8px 0;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    font-size: 0.85rem; font-weight: 800;
+    color: var(--tenue);
+}
+.semana .abierto { background: var(--cian); border-color: var(--cian); color: var(--fondo); }
+
+/* Cuatro redes del mismo tamaño: rejilla de 2×2 también en móvil, con el ícono encima del texto. */
 .redes {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
     max-width: 620px; margin: 20px auto 0;
 }
-/* Alto fijo: el de TripAdvisor lleva una segunda línea en inglés y los cuatro deben medir igual. */
-.redes .boton { min-width: 0; min-height: 72px; padding-top: 8px; padding-bottom: 8px; }
-.redes .en { display: block; font-size: 0.8rem; font-weight: 700; opacity: 0.85; }
-@media (max-width: 520px) {
-    .redes { grid-template-columns: 1fr; max-width: 320px; }
+.redes .boton {
+    flex-direction: column; gap: 6px;
+    min-width: 0; min-height: 88px;
+    padding: 12px 10px;
+    border-width: 1px; border-color: var(--borde);
+    border-radius: 18px;
+    background: var(--panel);
+    font-size: 0.95rem;
+    line-height: 1.25;
 }
+.redes .boton .icono { font-size: 1.5rem; }
+.redes .boton:hover { border-color: var(--amarillo); background-color: var(--panel); }
+@media (min-width: 760px) { .redes { grid-template-columns: repeat(4, 1fr); max-width: 760px; } }
+.redes .en { display: block; font-size: 0.75rem; font-weight: 700; opacity: 0.85; }
+
 .texto { max-width: 38em; margin: 0 auto; font-size: 1.05rem; }
 .texto p { margin: 0 0 12px; }
+
+/* Acerca de nosotros: texto y foto apilados en móvil, lado a lado en escritorio. */
+.acerca { display: grid; gap: 24px; align-items: center; }
+.acerca img { display: block; width: 100%; border-radius: 20px; border: 1px solid var(--borde); }
+@media (min-width: 760px) {
+    .acerca { grid-template-columns: 1.1fr 1fr; gap: 36px; }
+    .acerca .texto { margin: 0; text-align: left; }
+}
 
 /* Galería en columnas: cada foto conserva su proporción (hay una vertical) sin recortes ni JavaScript. */
 .galeria { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 10px; }
@@ -215,7 +291,6 @@ h2 {
     font-size: clamp(2rem, 8vw, 3rem);
     line-height: 1.1;
     color: var(--amarillo);
-    text-shadow: var(--brillo);
     margin: 0 0 8px;
 }
 .menu-cabeza a { color: var(--cian); font-weight: 700; }
@@ -237,8 +312,10 @@ h2 {
     font-weight: 800;
     font-size: 0.95rem;
     white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
 }
 .categorias a:hover { border-color: var(--amarillo); color: var(--amarillo); }
+.categorias a:focus-visible { outline: 2px solid var(--cian); outline-offset: 2px; }
 /* Alto de los chips: así el título de la categoría no queda debajo al saltar a ella. */
 .categoria { max-width: 760px; margin: 0 auto; padding-top: 28px; scroll-margin-top: 60px; }
 @media (min-width: 960px) { .categorias { justify-content: center; } }
@@ -276,7 +353,6 @@ h2 {
     font-weight: 400;
     font-size: clamp(1.6rem, 5vw, 2.2rem);
     color: var(--amarillo);
-    text-shadow: var(--brillo);
     margin: 0 0 12px;
 }
 .no-encontrada h2 { margin-bottom: 12px; }
@@ -291,6 +367,8 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
     html { scroll-behavior: auto; }
-    .boton:hover { transform: none; }
+    .boton, .cabecera nav a, .categorias a { transition: none; }
+    .boton:hover, .boton:active { transform: none; }
 }
