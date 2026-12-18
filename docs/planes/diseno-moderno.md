@@ -32,4 +32,6 @@ cabecera (11), animaciones al desplazar.
 
 ## Estado
 
-- En curso: PR A.
+- PR A abierto: #20 (desde el equipo de casa; antes de abrirlo se comprobó que `main` coincidía con
+  `origin/main` y que no había ramas remotas sin fusionar).
+- PR B pendiente: nombre en inglés de la sección (propuesta: "House specials") por aprobar.
