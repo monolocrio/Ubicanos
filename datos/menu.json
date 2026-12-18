@@ -1,10 +1,8 @@
 {
   "categorias": [
     {
-      "id": "cocteles", "nombre": "Cócteles", "nombre_en": "Cocktails",
+      "id": "de-la-casa", "nombre": "De la casa", "nombre_en": "House specials",
       "productos": [
-        {"nombre":"Cuba Libre con Botran 12 años","nombre_en":"Cuba Libre with Botran 12-Year","precio":40},
-        {"nombre":"Jägerbomb","precio":40},
         {"nombre":"Mono Loçrio","precio":35,"casa":true},
         {"nombre":"Tóxica","precio":35,"casa":true},
         {"nombre":"Sky Blue Mary","precio":35,"casa":true},
@@ -14,11 +12,18 @@
         {"nombre":"Mojito Sex","precio":35,"casa":true},
         {"nombre":"Orgasmo","precio":40,"casa":true},
         {"nombre":"Overol","precio":45,"casa":true},
+        {"nombre":"Purple Gin","precio":30,"casa":true}
+      ]
+    },
+    {
+      "id": "cocteles", "nombre": "Cócteles", "nombre_en": "Cocktails",
+      "productos": [
+        {"nombre":"Cuba Libre con Botran 12 años","nombre_en":"Cuba Libre with Botran 12-Year","precio":40},
+        {"nombre":"Jägerbomb","precio":40},
         {"nombre":"Octavos Preparados","nombre_en":"Mixed Octavos","precio":35},
         {"nombre":"Ron Botran 12 Años a las Rocas","nombre_en":"Botran 12-Year Rum on the Rocks","precio":40},
         {"nombre":"Cuba Libre con Flor de Caña 7 Años","nombre_en":"Cuba Libre with Flor de Caña 7-Year","precio":35},
         {"nombre":"Quetzalteca Preparada","nombre_en":"Mixed Quetzalteca","precio":35},
-        {"nombre":"Purple Gin","precio":30,"casa":true},
         {"nombre":"XL Preparado","nombre_en":"Mixed XL","precio":30},
         {"nombre":"Flor de Caña 7 Años a las Rocas","nombre_en":"Flor de Caña 7-Year on the Rocks","precio":30},
         {"nombre":"Bloody Mary","precio":30},
