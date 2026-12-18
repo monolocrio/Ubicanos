@@ -282,7 +282,7 @@ h2 {
 }
 
 /* ---------- Menú (Menu.html; la lista la genera herramientas/generar-menu.php) ---------- */
-/* Ancho común para que quepan los 9 chips en escritorio; la lista va más estrecha para leer nombre y precio juntos. */
+/* Ancho común para los chips de categorías en escritorio; la lista va más estrecha para leer nombre y precio juntos. */
 .menu { max-width: var(--ancho); margin: 0 auto; padding: 32px 16px 48px; }
 .menu-cabeza { text-align: center; margin-bottom: 20px; }
 .menu-cabeza h1 {
@@ -318,7 +318,12 @@ h2 {
 .categorias a:focus-visible { outline: 2px solid var(--cian); outline-offset: 2px; }
 /* Alto de los chips: así el título de la categoría no queda debajo al saltar a ella. */
 .categoria { max-width: 760px; margin: 0 auto; padding-top: 28px; scroll-margin-top: 60px; }
-@media (min-width: 960px) { .categorias { justify-content: center; } }
+/* Escritorio: los chips que no caben bajan a una segunda fila (el ancho cambia con el idioma), y el margen
+   de salto crece con ella. */
+@media (min-width: 960px) {
+    .categorias { flex-wrap: wrap; justify-content: center; overflow-x: visible; }
+    .categoria { scroll-margin-top: 124px; }
+}
 .categoria h2 { text-align: left; margin-bottom: 8px; }
 .productos { list-style: none; margin: 0; padding: 0; }
 .producto {

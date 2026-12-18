@@ -1,6 +1,8 @@
 # Plan: diseño moderno sobre la identidad actual
 
-Rama: diseno-moderno
+Rama: menu-de-la-casa
+
+(PR A en `diseno-moderno`, fusionado en el #20.)
 
 Sale del análisis del 2026-12-18 (diseño frente a tendencias actuales). Se mantiene la paleta del local
 (variables de `css/estilos.css`, ningún color nuevo) y la esencia de las fotos: el mural del mono tiene que
@@ -29,9 +31,11 @@ cabecera (11), animaciones al desplazar.
 | 2026-12-18 | Orden del inicio: portada → Horario y Cómo llegar (tarjetas lado a lado desde 760 px) → Encuéntranos → Acerca de nosotros (texto + foto) → Galería | Para poner las dos tarjetas juntas, "Cómo llegar" sube; la información práctica queda arriba | Claude |
 | 2026-12-18 | La foto de la barra pasa de la galería a "Acerca de nosotros"; la galería queda con 5 fotos | Repetir la misma foto en la misma página se ve descuidado | Claude (revisar en el PR) |
 | 2026-12-18 | Acentos de las tarjetas: cian en Horario (ya es el color del dato grande) y magenta en Cómo llegar, como línea superior fina | Colores de los murales, solo en acentos | Claude |
+| 2026-12-18 | Nombre en inglés de la sección: "House specials" (id `de-la-casa`) | Propuesta de Claude; el dueño respondió "listo". Confirmar en el PR | Dueño |
+| 2026-12-18 | En una sección donde todo es de la casa, el generador no repite la marca "De la casa"; los productos conservan `"casa": true` en `datos/menu.json` | Sería redundante en cada línea; el dato sigue en la fuente | Claude |
+| 2026-12-18 | Con 10 categorías, en escritorio (desde 960 px) los chips bajan a una segunda fila en lugar de desplazarse de lado; margen de salto de 124 px | A 1280 px el último chip quedaba oculto y el ancho cambia con el idioma | Claude |
 
 ## Estado
 
-- PR A abierto: #20 (desde el equipo de casa; antes de abrirlo se comprobó que `main` coincidía con
-  `origin/main` y que no había ramas remotas sin fusionar).
-- PR B pendiente: nombre en inglés de la sección (propuesta: "House specials") por aprobar.
+- PR A fusionado (#20), CI en verde.
+- PR B (`menu-de-la-casa`): 10 cócteles de la casa en la sección "De la casa", la primera del menú; 43 productos, los mismos que antes (comprobado comparando con `HEAD`).
