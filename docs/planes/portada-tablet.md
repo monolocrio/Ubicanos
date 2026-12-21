@@ -22,4 +22,4 @@ Sale del análisis de la portada del 2026-12-20, con capturas a 360×640, 375×6
 
 - [x] Cambios en `css/estilos.css`, revisados con capturas en las diez resoluciones (español e inglés).
 - [x] html-validate sin errores; tests del hook en verde.
-- [ ] PR y CI.
+- [x] PR #22 abierto; CI en verde (enlaces, HTML, tests de hooks).
