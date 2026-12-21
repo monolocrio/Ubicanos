@@ -101,13 +101,15 @@ function bloques(array $categorias, string $lang, array $cfg): array
         $l[] = "  <h2 id=\"t-$id\">" . e(texto($cat, 'nombre', $s)) . '</h2>';
         $l[] = '  <ul class="productos">';
         $items = [];
+        // En una sección donde todo es de la casa ("De la casa") la marca se repetiría en cada línea.
+        $todaCasa = !in_array(false, array_map(fn($p) => !empty($p['casa']), $cat['productos']), true);
         foreach ($cat['productos'] as $p) {
             $nombre      = texto($p, 'nombre', $s);
             $descripcion = texto($p, 'descripcion', $s);
             $casa  = !empty($p['casa']);
             $linea = '    <li class="producto' . ($casa ? ' casa' : '') . '">'
                 . '<span class="nombre">' . e($nombre)
-                . ($casa ? ' <span class="marca">' . e($cfg['marca']) . '</span>' : '') . '</span>'
+                . ($casa && !$todaCasa ? ' <span class="marca">' . e($cfg['marca']) . '</span>' : '') . '</span>'
                 . '<span class="precio">Q' . $p['precio'] . '</span>';
             if ($descripcion !== null) $linea .= '<p class="descripcion">' . e($descripcion) . '</p>';
             $l[] = $linea . '</li>';

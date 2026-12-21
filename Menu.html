@@ -41,26 +41,8 @@
       "hasMenuSection": [
           {
               "@type": "MenuSection",
-              "name": "Cócteles",
+              "name": "De la casa",
               "hasMenuItem": [
-                  {
-                      "@type": "MenuItem",
-                      "name": "Cuba Libre con Botran 12 años",
-                      "offers": {
-                          "@type": "Offer",
-                          "price": "40",
-                          "priceCurrency": "GTQ"
-                      }
-                  },
-                  {
-                      "@type": "MenuItem",
-                      "name": "Jägerbomb",
-                      "offers": {
-                          "@type": "Offer",
-                          "price": "40",
-                          "priceCurrency": "GTQ"
-                      }
-                  },
                   {
                       "@type": "MenuItem",
                       "name": "Mono Loçrio",
@@ -144,6 +126,39 @@
                   },
                   {
                       "@type": "MenuItem",
+                      "name": "Purple Gin",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "30",
+                          "priceCurrency": "GTQ"
+                      }
+                  }
+              ]
+          },
+          {
+              "@type": "MenuSection",
+              "name": "Cócteles",
+              "hasMenuItem": [
+                  {
+                      "@type": "MenuItem",
+                      "name": "Cuba Libre con Botran 12 años",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "40",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
+                      "name": "Jägerbomb",
+                      "offers": {
+                          "@type": "Offer",
+                          "price": "40",
+                          "priceCurrency": "GTQ"
+                      }
+                  },
+                  {
+                      "@type": "MenuItem",
                       "name": "Octavos Preparados",
                       "offers": {
                           "@type": "Offer",
@@ -175,15 +190,6 @@
                       "offers": {
                           "@type": "Offer",
                           "price": "35",
-                          "priceCurrency": "GTQ"
-                      }
-                  },
-                  {
-                      "@type": "MenuItem",
-                      "name": "Purple Gin",
-                      "offers": {
-                          "@type": "Offer",
-                          "price": "30",
                           "priceCurrency": "GTQ"
                       }
                   },
@@ -532,6 +538,7 @@
   <!-- Generado desde datos/menu.json con herramientas/generar-menu.php: no editar a mano. -->
   <!-- menu:lista:inicio -->
   <nav class="categorias" aria-label="Categorías del menú">
+    <a href="#de-la-casa">De la casa</a>
     <a href="#cocteles">Cócteles</a>
     <a href="#cervezas">Cervezas</a>
     <a href="#micheladas">Micheladas</a>
@@ -543,25 +550,31 @@
     <a href="#comida">Comida</a>
   </nav>
 
+  <section class="categoria" id="de-la-casa" aria-labelledby="t-de-la-casa">
+    <h2 id="t-de-la-casa">De la casa</h2>
+    <ul class="productos">
+      <li class="producto casa"><span class="nombre">Mono Loçrio</span><span class="precio">Q35</span></li>
+      <li class="producto casa"><span class="nombre">Tóxica</span><span class="precio">Q35</span></li>
+      <li class="producto casa"><span class="nombre">Sky Blue Mary</span><span class="precio">Q35</span></li>
+      <li class="producto casa"><span class="nombre">Cute Mango</span><span class="precio">Q35</span></li>
+      <li class="producto casa"><span class="nombre">Banana Gin Pink</span><span class="precio">Q35</span></li>
+      <li class="producto casa"><span class="nombre">Polvo de Bruja</span><span class="precio">Q35</span></li>
+      <li class="producto casa"><span class="nombre">Mojito Sex</span><span class="precio">Q35</span></li>
+      <li class="producto casa"><span class="nombre">Orgasmo</span><span class="precio">Q40</span></li>
+      <li class="producto casa"><span class="nombre">Overol</span><span class="precio">Q45</span></li>
+      <li class="producto casa"><span class="nombre">Purple Gin</span><span class="precio">Q30</span></li>
+    </ul>
+  </section>
+
   <section class="categoria" id="cocteles" aria-labelledby="t-cocteles">
     <h2 id="t-cocteles">Cócteles</h2>
     <ul class="productos">
       <li class="producto"><span class="nombre">Cuba Libre con Botran 12 años</span><span class="precio">Q40</span></li>
       <li class="producto"><span class="nombre">Jägerbomb</span><span class="precio">Q40</span></li>
-      <li class="producto casa"><span class="nombre">Mono Loçrio <span class="marca">De la casa</span></span><span class="precio">Q35</span></li>
-      <li class="producto casa"><span class="nombre">Tóxica <span class="marca">De la casa</span></span><span class="precio">Q35</span></li>
-      <li class="producto casa"><span class="nombre">Sky Blue Mary <span class="marca">De la casa</span></span><span class="precio">Q35</span></li>
-      <li class="producto casa"><span class="nombre">Cute Mango <span class="marca">De la casa</span></span><span class="precio">Q35</span></li>
-      <li class="producto casa"><span class="nombre">Banana Gin Pink <span class="marca">De la casa</span></span><span class="precio">Q35</span></li>
-      <li class="producto casa"><span class="nombre">Polvo de Bruja <span class="marca">De la casa</span></span><span class="precio">Q35</span></li>
-      <li class="producto casa"><span class="nombre">Mojito Sex <span class="marca">De la casa</span></span><span class="precio">Q35</span></li>
-      <li class="producto casa"><span class="nombre">Orgasmo <span class="marca">De la casa</span></span><span class="precio">Q40</span></li>
-      <li class="producto casa"><span class="nombre">Overol <span class="marca">De la casa</span></span><span class="precio">Q45</span></li>
       <li class="producto"><span class="nombre">Octavos Preparados</span><span class="precio">Q35</span></li>
       <li class="producto"><span class="nombre">Ron Botran 12 Años a las Rocas</span><span class="precio">Q40</span></li>
       <li class="producto"><span class="nombre">Cuba Libre con Flor de Caña 7 Años</span><span class="precio">Q35</span></li>
       <li class="producto"><span class="nombre">Quetzalteca Preparada</span><span class="precio">Q35</span></li>
-      <li class="producto casa"><span class="nombre">Purple Gin <span class="marca">De la casa</span></span><span class="precio">Q30</span></li>
       <li class="producto"><span class="nombre">XL Preparado</span><span class="precio">Q30</span></li>
       <li class="producto"><span class="nombre">Flor de Caña 7 Años a las Rocas</span><span class="precio">Q30</span></li>
       <li class="producto"><span class="nombre">Bloody Mary</span><span class="precio">Q30</span></li>
